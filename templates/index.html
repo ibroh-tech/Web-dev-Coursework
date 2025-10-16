@@ -4,29 +4,48 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
+    <title>Book Store</title>
 </head>
 <body>
     <header>
-        <h1>Welcome to my Portfolio</h1>
-    <nav>
-        <a href="/contacts">Contact</a>
-        <a href="/Projects">Projects</a>
-        <a href="/AboutMe">About me</a>
-    </nav>
-    </header>
-    <main>
-        <h3>Skills</h3>
-        <ul>
-            <li>About Programming languages</li>
-            <li>Soft skill</li>
-            <li>Languages</li>
-        </ul>
+        <section class="contacts" aria-label="Contact Information">
+            <address class="phone-number">
+                <img class="phone-icon" src="{{ url_for('static', filename='media/phone.svg') }}" alt="phone-icon">
+                <a>+998 93 276-66-83</a>
+            </address>
+            <nav class="social-media" aria-label="Social Media Links">
+                <a href="#" aria-label="Facebook"><img src="{{ url_for('static', filename='media/facebook.svg') }}" alt="facebook"></a>
+                <a href="#" aria-label="Instagram"><img src="{{ url_for('static', filename='media/instagram.svg') }}" alt="instagram"></a>
+                <a href="#" aria-label="LinkedIn"><img src="{{ url_for('static', filename='media/linkedLn.svg') }}" alt="LinkedLn"></a>
+                <a href="#" aria-label="Twitter"><img src="{{ url_for('static', filename='media/twitter.svg') }}" alt="Twitter"></a>
+                <a href="#" aria-label="Pinterest"><img src="{{ url_for('static', filename='media/pinterest.svg') }}" alt="pinterest"></a>
+            </nav>
+        </section>
 
+        <nav aria-label="Main Navigation">
+            <a href="/Home">Home</a>
+            <a href="/About_us">About Us</a>
+            <a href="/Books">Books</a>
+            <a href="/New_Release">New Release</a>
+            <a href="/Contact_us">Contact Us</a>
+            <a href="/Blogs">Blog</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Book Store</h1>
+        <section>
+            <h2>Skills</h2>
+            <ul>
+                <li>About Programming languages</li>
+                <li>Soft skill</li>
+                <li>Languages</li>
+            </ul>
+        </section>
     </main>
 
     <footer>
-        &copy; 2025 Web development
+        <p>&copy; 2025 Web development</p>
     </footer>
 </body>
 </html>

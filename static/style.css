@@ -1,32 +1,21 @@
-body {
-    font-family: Arial, sans-serif;
-    margin: 0px;
+.contacts {
+    width: 1316px;
+    height: 28.44px;
 }
 
-header {
-    background-color: #4CAF50;
-    color: white;
-    text-align: center;
-    padding: 10px;
+.phone-icon {
+    position: relative;
+    width: 15px;
+    height: 21.07px;
 }
-
-nav a {
-    margin: 10px 20px;
-    color: white;
-    text-decoration: none;
-}
-
-main {
-    padding: 20px;
-}
-
-footer {
-    background-color: #333;
-    color: white;
-    text-align: center;
-    padding: 10px;
-    /* vertical-align: bottom; */
-    position: fixed;
-    bottom: 0;
-    width: 100%;
+.phone-number {
+    width: 192px;
+    height: 28.44px;
+    color: rgba(23, 63, 95, 1);
+    font-family: Inter;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 100%;
+    letter-spacing: 2 %;
+    text-align: left;
 }
