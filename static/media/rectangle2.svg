@@ -1,0 +1,11 @@
+<svg viewBox="0 0 1440 657" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440.000000" height="657.000000" fill="none" customFrame="#000000">
+	<defs>
+		<linearGradient id="paint_linear_0" x1="-47.5" x2="2594" y1="656.999756" y2="-0.000122070312" gradientUnits="userSpaceOnUse">
+			<stop stop-color="rgb(255,229.5,229.5)" offset="0.143749878" stop-opacity="1" />
+			<stop stop-color="rgb(245.438,255,254.107)" offset="0.299999863" stop-opacity="1" />
+			<stop stop-color="rgb(255,255,255)" offset="0.66979152" stop-opacity="1" />
+			<stop stop-color="rgb(255,255,255)" offset="0.998611093" stop-opacity="1" />
+		</linearGradient>
+	</defs>
+	<rect id="Rectangle 2" width="1440.000000" height="657.000000" x="0.000000" y="0.000000" fill="url(#paint_linear_0)" />
+</svg>
