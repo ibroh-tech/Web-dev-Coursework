@@ -5,6 +5,7 @@ body {
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
+    color: rgba(23, 63, 95, 1);
 }
 
 .header-section {
@@ -41,6 +42,53 @@ body {
 }
 .profile-img {
     margin-right: 113px;
+}
+
+.header-frame {
+    font-family: 'Inter', sans-serif;
+    margin-left: auto;
+    display: flex;
+    gap: 11px;
+}
+
+.header-frame a {
+    text-decoration: none;
+    position: relative;
+    color: rgba(23, 63, 95, 1);
+
+}
+
+.header-frame a:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 16.86px;
+  background: rgba(209, 209, 209, 1);
+}
+
+a.btn {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 100%;
+    letter-spacing: 2px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.btn-img {
+    width: 12px;
+    height: auto;
+}
+
+a.btn img {
+    margin-right: 10px;
+}
+
+.nav-links {
+    gap: 4px;
 }
 
 .width {
@@ -101,23 +149,69 @@ body {
     font-weight: bold;
     font-size: 1.2em;
 }
+
+.rectangle {
+    background: linear-gradient(61.35deg, rgba(255, 229.5, 229.5, 1) 14%,rgba(245.4375, 255, 254.1074981689453, 1) 30%,rgba(255, 255, 255, 1) 67%,rgba(255, 255, 255, 1) 100%);
+    width: 1440px;
+    height: 657px;
+}
+
 .main-text {
+    margin-left: 63px;
     position: relative;
     display: inline-block;
 }
 
-.main-text img {
-    display: block;
-    width: 100%;
-    height: auto;
+.description {
+    margin-top: 116px;
+    width: 481.07px;
+    color: rgba(23, 63, 95, 1);
+    font-family: Inter;
+    font-size: 60px;
+    font-weight: 600;
+    line-height: 73px;
+    letter-spacing: -2%;
+    text-align: left;
+    text-transform: capitalize;
 }
 
-.home-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: black; /* Set your desired text color */
-    width: 80%; /* Adjust as needed */
-    text-align: center;
+.about-books {
+    width: 607px;
+    height: 165px;
+    color: rgba(23, 63, 95, 1);
+    font-family: Inter;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 27px;
+    letter-spacing: 4%;
+    text-align: left;
 }
+
+.read-more {
+    box-sizing: border-box;
+    width:197px;
+    height: 61px;
+}
+.books {
+    margin-left: 728px;
+    margin-right: 2000.54px;
+    margin-top: 0px;
+    width: 13px;
+    height: 657px;
+}
+
+/*.main-text img {*/
+/*    display: block;*/
+/*    width: 100%;*/
+/*    height: auto;*/
+/*}*/
+
+/*.home-text {*/
+/*    position: absolute;*/
+/*    top: 50%;*/
+/*    left: 50%;*/
+/*    transform: translate(-50%, -50%);*/
+/*    color: black; !* Set your desired text color *!*/
+/*    width: 80%; !* Adjust as needed *!*/
+/*    text-align: center;*/
+/*}*/

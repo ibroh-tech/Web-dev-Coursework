@@ -17,47 +17,48 @@
                 </div>
                 <div class="header-links">
                     <a href="/facebook" class="social-icon">
-                        <img src="{{ url_for('static', filename='media/facebook.svg') }}" alt="facebook-icon" alt="facebook-icon">
+                        <img src="{{ url_for('static', filename='media/facebook.svg') }}" alt="facebook-icon">
                     </a>
                     <a href="/instagram" class="social-icon">
-                        <img src="{{ url_for('static', filename='media/instagram.svg') }}" alt="instagram" alt="instagram">
+                        <img src="{{ url_for('static', filename='media/instagram.svg') }}" alt="instagram">
                     </a>
                     <a href="/linkedin" class="social-icon">
-                        <img src="{{ url_for('static', filename='media/linkedln.svg') }}" alt="phone-icon" alt="linkedln-icon">
+                        <img src="{{ url_for('static', filename='media/linkedln.svg') }}" alt="linkedln-icon">
                     </a>
                     <a href="/twitter" class="social-icon">
-                        <img src="{{ url_for('static', filename='media/twitter.svg') }}" alt="phone-icon" alt="twitter-icon">
+                        <img src="{{ url_for('static', filename='media/twitter.svg') }}" alt="twitter-icon">
                     </a>
                     <a href="/pinterest" class="social-icon">
-                        <img src="{{ url_for('static', filename='media/pinterest.svg') }}" alt="phone-icon" alt="pinterest-icon">
+                        <img src="{{ url_for('static', filename='media/pinterest.svg') }}" alt="pinterest-icon">
                     </a>
                 </div>
             </div>
             <hr class="line">
             <div class="header2-container">
                 <div class="profile-img">
-                    <img src="{{ url_for('static', filename='media/profile-image.svg') }}" alt="phone-icon" alt="facebook-icon">
+                    <img src="{{ url_for('static', filename='media/profile-image.svg') }}" alt="facebook-icon">
 
                 </div>
                     <div class="header-search">
-                        <div >
+                        <div>
                             <input class="search-input" type="text" id="fname" name="fname" placeholder="Search books">
-                        <img  class="search-icon" src="{{ url_for('static', filename='media/search.svg') }}" alt="phone-icon" alt="facebook-icon">
+                            <img  class="search-icon" src="{{ url_for('static', filename='media/search.svg') }}" alt="search-icon">
                             </input>
                         </div>
 
                     </div>
-                <div class="header-frame">
-
-                </div>
-
+                    <nav class="header-frame">
+                            <a class="btn" href="/#"><img class="btn-img" src="{{ url_for('static', filename='media/account.svg') }}" alt="account-icon"> Account</a>
+                        <a class="btn" href="/Cart"><img class="btn-img" src="{{ url_for('static', filename='media/cart.svg') }}" alt="card-icon"> Cart:(0$)</a>
+                        <a class="btn" href="/Wishlish"><img class="btn-img" src="{{ url_for('static', filename='media/wishlist.svg') }}" alt="wishlist-icon"> Wishlist</a>
+                    </nav>
             </div>
 
         </div>
     </header>
-    <nav>   
+    <nav>
         <div class="nav-container">
-            <img src="{{ url_for('static', filename='media/rectangle.png') }}" alt="phone-icon" alt="rectangle-icon">
+            <img src="{{ url_for('static', filename='media/rectangle.png') }}" alt="rectangle-icon">
             <div class="nav-links">
                 <a href="/home">Home</a>
                 <a href="/about us">About us</a>
@@ -69,13 +70,21 @@
         </div>
     </nav>
     <div>
-        <div class="main-text">
-            <img src="{{ url_for('static', filename='media/Rectangle2.svg') }}" alt="phone-icon" alt="facebook-icon">
-            <div class="home-text">
-                <h1>Welcome to <br> Bookstore</h1>
-                <p>Discover a world of knowledge and adventure at our bookstore. From timeless classics to the latest bestsellers, we have something for every reader. Explore our curated selection and find your next great read today!</p>
-                <button class="btn btn-primary">Explore Now</button>
+        <main class="rectangle">
+            <div class="main-text">
+                <h1 class="description">About our books</h1>
+                <p class="about-books">In our website you can find variaty of books based on your preferences. All the books are free and you can download them for free. You can search the books and filter based on your interests. Here are the most looked books -></p>
+                <div class="read_more">
+                    <button>
+                        READ MORE
+                        <img src="{{ url_for('static', filename='media/array.svg') }}" alt="array-icon">
+                    </button>
+                </div>
             </div>
+            <div class="books">
+                <img src="{{ url_for('static', filename='media/books.svg') }}" alt="books-img">
+            </div>
+        </main>
         </div>
     </div>
 </body>
