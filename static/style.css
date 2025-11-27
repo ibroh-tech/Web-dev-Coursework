@@ -165,6 +165,76 @@ a.btn img {
     margin-bottom: 28px;
 }
 
+.book-card {
+    margin-top: 90px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+}
+.higher-education {
+    /* Gig Image 1 */
+    width: 457px;
+    height: 394px;
+    margin-left: 62px;
+}
+
+.top-books {
+        /* Rectangle 14 */
+    width: 489px;
+    height: 394px;
+    border: 1px solid rgba(23, 63, 95, 1);
+    width: 489px;
+    height: 374px;
+    border-radius: 11px;
+}
+.x2 {
+    margin-top: 86px;
+    margin-left: 21px;
+    margin-right: 27px;
+    color: rgba(23, 63, 95, 1);
+    font-family: Inter;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    text-transform: capitalize;
+}
+.top-books .top-books-btn {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    /*border: 1px solid rgba(23, 63, 95, 1);*/
+    /*width: 489px;*/
+    /*height: 374px;*/
+    /*background-color: red;*/
+    /*width: 200px;*/
+    /*height: 50px;*/
+}
+.btn-5  {
+    background-color: red;
+    border-radius: 11px;
+    margin-top: 30px;
+
+
+}
+
+.book-card .top-books {
+    margin-left: 40px;
+}
+
+.management-books {
+    margin-left: 40px;
+}
+
+.books-section .book-card-2 {
+    margin-top: 40px;
+    margin-left: 99px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+}
+
 /*.read-more {*/
 /*    */
 /*}*/
