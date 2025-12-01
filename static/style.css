@@ -313,7 +313,50 @@ a.btn img {
     text-align: center;
 }
 
+.book-of-the-week {
+    /* Frame 222 */
+    width: 1266px;
+    height: 596px;
+    rgba(23, 63, 95, 1);
+    rgba(118, 112, 112, 1);
+    rgba(150, 149, 149, 1);
+    rgba(254, 203, 28, 1);
+}
 
+.week-container {
+    display: flex;
+    align-items: center;
+    gap: 40px; /* space between image and text */
+    margin-top: 40px;
+}
+
+.week-img {
+    width: 350px; /* adjust size if needed */
+}
+
+.week-text {
+    color: rgba(150, 149, 149, 1);
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 100%;
+    letter-spacing: 1.05px;
+    text-align: left;
+}
+
+.week-subtitle {
+    margin: 0;
+    color: rgb(23, 63, 95);
+    font-weight: 600;
+}
+
+.week-btn {
+/* btn */
+    width: 197px;
+    height: 61px;
+    margin-top: 150px;
+    marging-left: 459px;
+}
 
 /*.main-text img {*/
 /*    display: block;*/
