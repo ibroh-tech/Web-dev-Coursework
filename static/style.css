@@ -271,6 +271,50 @@ a.btn img {
     display: flex; align-items: center; gap: 10px; margin-bottom: 100px;
 }
 
+
+.new-released-books {
+    display: flex;
+    flex-wrap: wrap; /* allows multiple rows */
+    justify-content: space-around; /* space between books */
+    gap: 20px; /* optional spacing */
+}
+
+.new-released-books .newbooks {
+    /* Card 1 Copy */
+    width: 290.4px;
+    height: 340.47px;
+    border-radius: 5.16px;
+    box-shadow: 1.03px 4.12px 15px 0px rgba(130, 130, 130, 0.18);
+    background: rgba(255, 255, 255, 1);
+}
+
+.newbooks {
+    flex: 1 1 22%; /* grow, shrink, base width ~22% (4 per row) */
+    text-align: center;
+}
+
+.new-released-books .book-name {
+    color: rgba(23, 63, 95, 1);
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 30.93px;
+    letter-spacing: 1.33px;
+    text-align: center;
+}
+
+.new-released-books .book-author {
+    color: rgba(143, 143, 143, 1);
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 30.93px;
+    letter-spacing: 1.33px;
+    text-align: center;
+}
+
+
+
 /*.main-text img {*/
 /*    display: block;*/
 /*    width: 100%;*/

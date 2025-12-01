@@ -1,0 +1,9 @@
+<svg viewBox="0 0 132 39" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="132.000000" height="39.000000" fill="none" customFrame="#000000">
+	<g id="slider dots">
+		<circle id="Ellipse 3" cx="63.5" cy="19.5" r="6.5" fill="rgb(190.188,190.188,190.188)" />
+		<circle id="Ellipse 5" cx="19.5" cy="19.5" r="6.5" fill="rgb(237,85,59)" />
+		<circle id="Ellipse 6" cx="19.5" cy="19.5" r="19" stroke="rgb(237,85,59)" stroke-width="1" />
+		<circle id="Ellipse 4" cx="94.5" cy="19.5" r="6.5" fill="rgb(190.188,190.188,190.188)" />
+		<circle id="Ellipse 7" cx="125.5" cy="19.5" r="6.5" fill="rgb(190.188,190.188,190.188)" />
+	</g>
+</svg>
