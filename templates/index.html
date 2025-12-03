@@ -104,7 +104,7 @@
                                 <div class="x2">
                                     <h2 style="font-weight:700">Explore our top <br>categories</h2>
                                     <div class="top-books-btn">
-                                        <button class="btn-5">View all</button>
+                                        <button style="color: rgba(255, 255, 255, 1);" class="btn-5">View all</button>
                                     </div>
                                 </div>
                             </div>
@@ -219,13 +219,77 @@
                     <img class="week-img" src="{{ url_for('static', filename='media/birds-gonna-be-happy.svg') }}" alt="week-book-img">
 
                     <div class="week-text">
-                        <p class="week-subtitle">Featured book of the week</p>
+                        <p class="week-subtitle" style="margin-top: 115px;">Featured book of the week</p>
                         <h2>Birds gonna be happy</h2>
-                        <p style="color: rgba(118, 112, 112, 1); font-family: Inter; font-size: 18px; font-weight: 400; line-height: 30px; letter-spacing: 1.29px; text-align: left;">
+                        <img class="stars" src="{{ url_for('static', filename='media/starts.svg') }}" alt="starts-for-book">
+                        <p style="color: rgba(118, 112, 112, 1); font-family: Inter; font-size: 18px; margin-top: 53px; font-weight: 400; line-height: 30px; letter-spacing: 1.29px; text-align: left;">
                             Jump start your book reading by quickly checking the popular book <br>
                             categories. 1000+ books are published by different authors every day. Buy your <br> favourite books on TreeBooks today!
                         </p>
-                        <button class="week-btn" style="font-size: 25px;">View more</button>
+                        <button class="week-btn" style="margin-top: 13px; width: 197px; height:61px; font-size:25px; box-sizing: border-box; border-radius: 7px;">View more</button>
+                    </div>
+                </div>
+            </section>
+            <section class="coming-books"
+                     style="margin-left:62px; width:95%; height:345px; margin-top:93px;
+                            background:rgba(202,206,207,1); padding-top:52px;">
+
+                <!-- FLEX CONTAINER -->
+                <div style="display:flex; align-items:center;">
+
+                    <!-- LEFT: GIRL HOLDING BOOKS -->
+                    <img src="{{ url_for('static', filename='media/girl-holding-books.jpg') }}"
+                         alt="girl-holding-books"
+                         style="width:450px; height:100%; margin-right:40px;">
+                    <!-- MIDDLE: TEXT -->
+                    <div style="flex:1;">
+                        <h1 style="color:rgba(23,63,95,1); margin-bottom:10px;">Coming Soon</h1>
+                        <p style="font-family:inter; font-size:18px;">
+                            The new books are coming next week. Stay tuned and enjoy <br>
+                            new books. 5 random users are chosen and get free subscription <br>
+                            for one year!
+                        </p>
+
+                        <button style="width:197px; height:61px; border-radius:7px; margin-top:40px;">
+                            View more >>>
+                        </button>
+                    </div>
+
+                    <!-- RIGHT: COMING BOOKS IMAGE -->
+                    <img src="{{ url_for('static', filename='media/coming-books.svg') }}"
+                         alt="coming-books"
+                         style="width:513px; margin-right:40px;">
+                </div>
+                <div>
+                <img style="margin-top:41px; margin-left: 777px" src="{{ url_for('static', filename='media/slider.svg') }}"
+                </div>
+            </section>
+            <section style="margin-top:139px; display:flex; align-items:center;">
+
+                <!-- LEFT: IMAGE -->
+                <img style="margin-left: 10px;" src="{{ url_for('static', filename='media/photo-of-woman-using-tablet.svg') }}"
+                     alt="woman-using-tablet">
+
+                <!-- RIGHT: TEXT BLOCK -->
+                <div style="margin-left:0px; width: 1200px; height:565px; background:rgba(250,239,239,1); padding:40px; border-radius:10px;">
+                    <h1>Get over a 100 free books</h1>
+                    <p>
+                        Get access by subscribing to our newsletter. Jump <br>
+                        start your book reading by quickly checking the <br>
+                        popular book categories...
+                    </p>
+                    <div style="margin-top:40px;">
+                        <input
+                            type="email"
+                            placeholder="Enter your email address"
+                            style="height:60px; width:320px; padding:0 15px;
+                                   font-size:20px; border-radius:8px; border:1px solid #ccc;">
+                        <button
+                            style="background-color:red; color:white; width:150px;
+                                   height:60px; font-size:16px; border:none;
+                                   border-radius:8px; cursor:pointer; margin-left:10px;">
+                            Get free books
+                        </button>
                     </div>
                 </div>
             </section>
