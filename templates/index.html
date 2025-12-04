@@ -60,17 +60,18 @@
         </div>
     </header>
     <nav>
-        <div class="nav-container">
+        <div class="nav-container" id="homepage">
             <div class="nav-links">
-                <img class="nav-link" src="{{ url_for('static', filename='media/home_about.svg') }}" alt="home-about-icon">
-{#                 <div class="nav-links2">
-{#                    <a href="/home">Home</a>#}
-{#                <a href="/about us">About us</a>#}
-{#                <a href="/Books">Books</a>#}
-{#                <a href="/New release">New release</a>#}
-{#                <a href="/contact us">Contact us</a>#}
-{#                <a href="/blog">Blog</a>#}
-{#                </div>#}
+{#                <img class="nav-link" src="{{ url_for('static', filename='media/home_about.svg') }}" alt="home-about-icon">#}
+                 <div class="nav-links2" style="display: flex;  gap: 80px; justify-content: space-between; width: 1300px; height:27.39px; font-family: Inter; font-size: 22px; line-height: 100%; letter-spacing: 12%; text-align: left; text-transform: capitalize; margin-left: 250px;">
+                    <a href="#homepage" style="color: white;">HOME</a>
+{#                    <a href="{{ url_for('about') }}" style="color: white;">HOME</a>             #}
+                    <a href="/about us" style="color: white;">ABOUT US</a>
+                    <a href="#books" style="color: white;">BOOKS</a>
+                    <a href="#newrelease" style="color: white;">NEW RELEASE</a>
+                    <a href="/contact us" style="color: white;">CONTACT US</a>
+                    <a href="#blog" style="color: white;">BLOG</a>
+                </div>
             </div>
         </div>
     </nav>
@@ -93,7 +94,7 @@
             </div>
             </section>
             <section>
-                <div class="books-section">
+                <div class="books-section" id="books">
                     <div class="books-container">
                         <div class="book-card">
                         <div class="image-container">
@@ -187,7 +188,7 @@
                     <p style="text-align:center; color:red; font-weight:700;">View all products >></p>
                 </div>
 
-                <div class="new-released-books">
+                <div class="new-released-books" id="newrelease">
                     <div class="newbooks">
                         <img style="margin-top: 22px;" src="{{ url_for('static', filename='media/the-mind-connection.svg') }}" alt="book1-img">
                         <p class="book-name">The mind connection</p>
@@ -379,7 +380,7 @@
                             by delivering cheap and reliable books
                         </p>
 
-                        <nav style="margin-top: 80px;"class="social-links">
+                        <nav style="margin-top: 80px;"class="social-links" id="blog">
                             <a href="http://facebook.com">
                                 <img src="{{ url_for('static', filename='media/facebook2.svg') }}" alt="facebook">
                             </a>

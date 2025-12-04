@@ -355,7 +355,7 @@ a.btn img {
     width: 197px;
     height: 61px;
     margin-top: 150px;
-    marging-left: 459px;
+    margin-left: 459px;
 }
 
 
@@ -471,3 +471,271 @@ a.btn img {
 /*    width: 80%; !* Adjust as needed *!*/
 /*    text-align: center;*/
 /*}*/
+
+/*
+ * Responsive tweaks
+ * Keep desktop design the same, only adjust layout on smaller viewports.
+ */
+
+@media (max-width: 992px) {
+  .header-section {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .header-container,
+  .header2-container {
+    flex-wrap: wrap;
+    row-gap: 16px;
+  }
+
+  .profile-img {
+    margin-right: 24px;
+  }
+
+  .search-input {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .search-icon {
+    left: auto;
+    right: 24px;
+  }
+
+  .inform-section {
+    margin-right: 20px;
+    gap: 24px;
+  }
+
+  .book-card,
+  .books-section .book-card-2,
+  .read-articles .reading-books-moment,
+  .new-released-books,
+  .footer-container {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 0 10px;
+  }
+
+  .header-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-links {
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .header2-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-img {
+    margin-right: 0;
+    margin-bottom: 16px;
+  }
+
+  .header-frame {
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .nav-container {
+    padding-top: 10px;
+  }
+
+  .nav-links {
+    justify-content: center;
+  }
+
+  .nav-links2 {
+    flex-wrap: wrap;
+    gap: 16px !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    justify-content: center !important;
+  }
+
+  .inform-section {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .main-text {
+    margin-right: 0;
+    margin-top: 40px;
+  }
+
+  .books {
+    margin-top: 30px;
+  }
+
+  .book-card,
+  .books-section .book-card-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .higher-education,
+  .top-books,
+  .management-books img,
+  .books-section .book-card-2 img {
+    width: 100%;
+    height: auto;
+    margin-left: 0;
+  }
+
+  .e-book-section {
+    height: auto;
+  }
+
+  .e-book-section .login-btn {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .e-book-section .text {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .week-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .book-of-the-week {
+    width: 100%;
+    height: auto;
+  }
+
+  .coming-books > div:first-child {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 576px) {
+  .description {
+    font-size: 36px;
+    line-height: 1.2;
+  }
+
+  .about-books {
+    font-size: 18px;
+    line-height: 1.6;
+    letter-spacing: 1px;
+  }
+
+  .header-frame a.btn {
+    font-size: 12px;
+  }
+
+  .new-released-books .newbooks {
+    flex: 1 1 100%;
+  }
+
+  .read-articles .description {
+    width: 100%;
+  }
+
+  /* Scale down main hero books image */
+  .books img {
+    max-width: 80%;
+    height: auto;
+    display: block;
+    margin: 20px auto 0;
+  }
+
+  /* Scale down woman-with-tablet image */
+  img[alt="woman-using-tablet"] {
+    max-width: 90%;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px !important;
+  }
+
+  /* Coming books block */
+  .coming-books {
+    margin-left: 10px !important;
+    width: 95% !important;
+    height: auto !important;
+  }
+
+  .coming-books img {
+    max-width: 100%;
+    height: auto;
+    margin-right: 0 !important;
+  }
+
+  .coming-books img[alt="girl-holding-books"] {
+    margin-bottom: 20px;
+  }
+
+  .coming-books img[alt="coming-books"] {
+    margin-top: 20px;
+  }
+
+  .coming-books img[alt="slider-img"] {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: block;
+  }
+
+  .e-book-section .image {
+    margin-left: 0 !important;
+    margin-top: 30px;
+  }
+
+  .e-book-section .image img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .book-of-the-week {
+    margin-left: 10px !important;
+    margin-right: 10px !important;
+  }
+
+  .book-of-the-week .week-text {
+    text-align: center;
+  }
+
+  .book-of-the-week .week-btn {
+    margin-top: 24px;
+    margin-left: 0;
+  }
+
+  .read-articles {
+    height: auto !important;
+    padding-bottom: 40px;
+  }
+
+  .read-articles button {
+    width: auto;
+    max-width: 254px;
+  }
+
+  .footer .footer-column:first-child {
+    margin-left: 0 !important;
+  }
+
+  section[style*="margin-top: 92px; text-align: center;"] a h2 {
+    margin-left: 0 !important;
+    margin-right: auto;
+    margin-top: 24px !important;
+  }
+}
