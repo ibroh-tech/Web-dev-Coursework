@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background:#f7f7f7; color:#333; }
+
+    header {
+      background:#fff;
+      padding:20px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid #eee;
+    }
+    .logo { width:50px; height:50px; background:#ff6a3d; border-radius:8px; }
+    header a { text-decoration:none; color:#333; margin-left:20px; font-weight:600; }
+
+    .breadcrumb {
+      background:#fdeeee;
+      padding:15px 40px;
+      font-size:14px;
+    }
+
+    .signup-wrapper {
+      max-width:450px;
+      margin:60px auto;
+      background:#fff;
+      padding:40px;
+      border:1px solid #eee;
+    }
+
+    h2 { text-align:center; margin-bottom:25px; }
+
+    label { font-size:14px; display:block; margin-bottom:5px; }
+    input {
+      width:100%;
+      padding:10px;
+      margin-bottom:15px;
+      border:1px solid #ccc;
+    }
+
+    button {
+      width:100%;
+      padding:12px;
+      background:#ff6a3d;
+      color:#fff;
+      border:none;
+      cursor:pointer;
+      font-size:15px;
+    }
+
+    .links {
+      text-align:center;
+      margin-top:15px;
+      font-size:14px;
+    }
+
+    .links a {
+      color:#3c348b;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo"></div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">Cart</a>
+    </nav>
+  </header>
+
+  <div class="breadcrumb">HOME / SIGN UP</div>
+
+  <div class="signup-wrapper">
+    <h2>Create Your Account</h2>
+
+    <form method="POST" action="/signup">
+      <label>Full Name</label>
+      <input type="text" name="name" placeholder="John Doe" required />
+
+      <label>Email Address</label>
+      <input type="email" name="email" placeholder="you@example.com" required />
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Create password" required />
+
+      <label>Confirm Password</label>
+      <input type="password" name="confirm_password" placeholder="Repeat password" required />
+
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <div class="links">
+      <p>Already have an account?</p>
+      <a href="{{ url_for('login') }}">Login here</a>
+    </div>
+  </div>
+
+</body>
+</html>

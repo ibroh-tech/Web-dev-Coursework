@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='CartPage.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart</title>
+</head>
+<body>
+
+  <header>
+    <div class="logo"></div>
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="#">Products</a>
+      <a href="{{ url_for('cart') }}">Cart</a>
+    </nav>
+  </header>
+
+  <div class="breadcrumb">HOME / CART</div>
+
+  <div class="container">
+
+    <div class="cart">
+      <h2>Your Shopping Cart</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="product">
+                <img src="https://via.placeholder.com/120x180" />
+                <div>
+                  <h4>Simple Way Of Piece Life</h4>
+                  <p>Amor Ramsay</p>
+                </div>
+              </div>
+            </td>
+            <td>$40.00</td>
+            <td>
+              <div class="qty">
+                <button>-</button>
+                <input type="text" value="1" />
+                <button>+</button>
+              </div>
+            </td>
+            <td>$40.00</td>
+            <td class="remove">✕</td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="product">
+                <img src="https://via.placeholder.com/120x180" />
+                <div>
+                  <h4>The Lady Beauty Scarlett</h4>
+                  <p>Arthur Doyle</p>
+                </div>
+              </div>
+            </td>
+            <td>$45.00</td>
+            <td>
+              <div class="qty">
+                <button>-</button>
+                <input type="text" value="2" />
+                <button>+</button>
+              </div>
+            </td>
+            <td>$90.00</td>
+            <td class="remove">✕</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary">
+      <h3>Cart Summary</h3>
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>$130.00</span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span>$10.00</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>$140.00</span>
+      </div>
+      <button class="checkout">Proceed to Checkout</button>
+      <a href="#" class="continue">← Continue Shopping</a>
+    </div>
+
+  </div>
+
+</body>
+</html>

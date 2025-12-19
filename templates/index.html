@@ -19,19 +19,19 @@
                     <span class="logo-text">+998 93 276-66-83</span>
                 </div>
                 <div class="header-links">
-                    <a href="/facebook" class="social-icon">
+                    <a href="https://facebook.com" class="social-icon">
                         <img src="{{ url_for('static', filename='media/facebook.svg') }}" alt="facebook-icon">
                     </a>
-                    <a href="/instagram" class="social-icon">
+                    <a href="https://linkedin.com" class="social-icon">
                         <img src="{{ url_for('static', filename='media/instagram.svg') }}" alt="instagram">
                     </a>
-                    <a href="/linkedin" class="social-icon">
+                    <a href="https://linkedin.com" class="social-icon">
                         <img src="{{ url_for('static', filename='media/linkedln.svg') }}" alt="linkedln-icon">
                     </a>
-                    <a href="/twitter" class="social-icon">
+                    <a href="https://twitter.com" class="social-icon">
                         <img src="{{ url_for('static', filename='media/twitter.svg') }}" alt="twitter-icon">
                     </a>
-                    <a href="/pinterest" class="social-icon">
+                    <a href="https://www.pinterest.com/" class="social-icon">
                         <img src="{{ url_for('static', filename='media/pinterest.svg') }}" alt="pinterest-icon">
                     </a>
                 </div>
@@ -51,9 +51,9 @@
 
                     </div>
                     <nav class="header-frame">
-                            <a class="btn" href="/#"><img class="btn-img" src="{{ url_for('static', filename='media/account.svg') }}" alt="account-icon"> Account</a>
-                        <a class="btn" href="/Cart"><img class="btn-img" src="{{ url_for('static', filename='media/cart.svg') }}" alt="card-icon"> Cart:(0$)</a>
-                        <a class="btn" href="/Wishlish"><img class="btn-img" src="{{ url_for('static', filename='media/wishlist.svg') }}" alt="wishlist-icon"> Wishlist</a>
+                            <a class="btn" href="{{ url_for('login') }}"><img class="btn-img" src="{{ url_for('static', filename='media/account.svg') }}" alt="account-icon"> Account</a>
+                        <a class="btn" href="{{ url_for('cart') }}"><img class="btn-img" src="{{ url_for('static', filename='media/cart.svg') }}" alt="card-icon"> Cart:(0$)</a>
+                        <a class="btn" href="{{ url_for('wishlist') }}"><img class="btn-img" src="{{ url_for('static', filename='media/wishlist.svg') }}" alt="wishlist-icon"> Wishlist</a>
                     </nav>
             </div>
 
@@ -66,10 +66,10 @@
                  <div class="nav-links2" style="display: flex;  gap: 80px; justify-content: space-between; width: 1300px; height:27.39px; font-family: Inter; font-size: 22px; line-height: 100%; letter-spacing: 12%; text-align: left; text-transform: capitalize; margin-left: 250px;">
                     <a href="#homepage" style="color: white;">HOME</a>
 {#                    <a href="{{ url_for('about') }}" style="color: white;">HOME</a>             #}
-                    <a href="/about us" style="color: white;">ABOUT US</a>
+                    <a href="{{ url_for('contact') }}" style="color: white;">ABOUT US</a>
                     <a href="#books" style="color: white;">BOOKS</a>
                     <a href="#newrelease" style="color: white;">NEW RELEASE</a>
-                    <a href="/contact us" style="color: white;">CONTACT US</a>
+                    <a href="{{ url_for('contact')}}" style="color: white;">CONTACT US</a>
                     <a href="#blog" style="color: white;">BLOG</a>
                 </div>
             </div>

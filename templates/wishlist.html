@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wishlist</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background:#f7f7f7; color:#333; }
+
+    /* Header */
+    header {
+      background:#fff;
+      padding:20px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid #eee;
+    }
+    .logo { width:50px; height:50px; background:#ff6a3d; border-radius:8px; }
+    header a { text-decoration:none; color:#333; margin-left:20px; font-weight:600; }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      background:#fdeeee;
+      padding:15px 40px;
+      font-size:14px;
+    }
+
+    /* Layout */
+    .container {
+      padding:40px;
+    }
+
+    .wishlist {
+      background:#fff;
+      border:1px solid #eee;
+      padding:20px;
+    }
+
+    .wishlist h2 { margin-bottom:20px; }
+
+    table {
+      width:100%;
+      border-collapse:collapse;
+    }
+
+    th, td {
+      padding:15px;
+      text-align:left;
+      border-bottom:1px solid #eee;
+      font-size:14px;
+    }
+
+    th { color:#777; }
+
+    .product {
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    .product img {
+      width:70px;
+      height:100px;
+      object-fit:cover;
+      border:1px solid #ddd;
+    }
+
+    .product h4 { font-size:14px; margin-bottom:4px; }
+    .product p { font-size:12px; color:#777; }
+
+    .price { font-weight:bold; color:#ff3b30; }
+
+    .add {
+      background:#ff6a3d;
+      color:#fff;
+      border:none;
+      padding:8px 12px;
+      cursor:pointer;
+      font-size:13px;
+    }
+
+    .remove {
+      color:#ff3b30;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    .empty {
+      text-align:center;
+      padding:40px;
+      color:#777;
+    }
+
+    @media(max-width:800px){
+      table, thead, tbody, th, td, tr { display:block; }
+      th { display:none; }
+      tr { margin-bottom:20px; }
+      td { border:none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo"></div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">Cart</a>
+      <a href="#">Wishlist</a>
+    </nav>
+  </header>
+
+  <div class="breadcrumb">HOME / WISHLIST</div>
+
+  <div class="container">
+    <div class="wishlist">
+      <h2>Your Wishlist</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Add to Cart</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="product">
+                <img src="" />
+                <div>
+                  <h4>Simple Way Of Piece Life</h4>
+                  <p>Amor Ramsay</p>
+                </div>
+              </div>
+            </td>
+            <td class="price">$40.00</td>
+            <td><button class="add">Add to Cart</button></td>
+            <td class="remove">✕</td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="product">
+                <img src="" />
+                <div>
+                  <h4>The Lady Beauty Scarlett</h4>
+                  <p>Arthur Doyle</p>
+                </div>
+              </div>
+            </td>
+            <td class="price">$45.00</td>
+            <td><button class="add">Add to Cart</button></td>
+            <td class="remove">✕</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Empty state example -->
+      <!--
+      <div class="empty">
+        Your wishlist is empty.<br />
+        Start adding books you love ❤️
+      </div>
+      -->
+
+    </div>
+  </div>
+
+</body>
+</html>
