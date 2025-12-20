@@ -67,7 +67,7 @@
                     <a href="#homepage" style="color: white;">HOME</a>
 {#                    <a href="{{ url_for('about') }}" style="color: white;">HOME</a>             #}
                     <a href="{{ url_for('contact') }}" style="color: white;">ABOUT US</a>
-                    <a href="#books" style="color: white;">BOOKS</a>
+                    <a href="{{ url_for('books') }}" style="color: white;">BOOKS</a>
                     <a href="#newrelease" style="color: white;">NEW RELEASE</a>
                     <a href="{{ url_for('contact')}}" style="color: white;">CONTACT US</a>
                     <a href="#blog" style="color: white;">BLOG</a>
@@ -79,8 +79,8 @@
         <main class="rectangle">
             <section class="inform-section">
             <div class="main-text">
-                <h1 class="description">ipsum dolor si</h1>
-                <p class="about-books">Lorem ipsum dolor sit amet, consectetur adipiscing<br> elit. Sed eu feugiat amet, libero ipsum enim pharetra<br> hac. Urna commodo, lacus ut magna velit eleifend.<br> Amet, quis urna, a eu.</p>
+                <h1 class="description">Online bookstore</h1>
+                <p class="about-books">Welcome to our online bookstore shop<br> store. In this website you can find variaty of books.<br>Books are available for both free and paid.<br> 1-week free trial available for new users!</p>
                 <div class="read_more">
                     <button class="btn-read">
                         READ MORE
@@ -301,7 +301,7 @@
                 <p style="color: rgba(23, 63, 95, 1); font-family: Inter; font-size: 22px; font-weight: 400; line-height: 30px;">Jump start your book reading by quickly check through the popular book <br>
                 categories. 1000 + book are published by different authors everyday. Buy your <br>
                 favourite books on TreeBooks Today. </p>
-                <a href="/FAQ">
+                <a href="{{ url_for('faq') }}">
                     <h2 style="margin-top: 54px; margin-left: 850px; width: 200px; height: 53px; border: 1px solid rgba(23, 63, 95, 1); border-radius: 3px;">
                     Read FAQ</h2>
                 </a>
@@ -323,13 +323,13 @@
                         <p class="published-date">2 Aug, 2021</p>
                         <p class="description">Reading books always makes The <br>Moments happy</p>
                         <hr>
-                        <a href="/facebook" class="social-icon">
+                        <a href="https://facebook.com" class="social-icon">
                             <img src="{{ url_for('static', filename='media/facebook.svg') }}" alt="facebook-icon">
                         </a>
-                        <a href="/twitter" class="social-icon">
+                        <a href="https://twitter.com" class="social-icon">
                             <img src="{{ url_for('static', filename='media/twitter.svg') }}" alt="twitter-icon">
                         </a>
-                        <a href="/instagram" class="social-icon">
+                        <a href="https://instagram.com" class="social-icon">
                             <img src="{{ url_for('static', filename='media/instagram.svg') }}" alt="instagram">
                         </a>
                     </div>
@@ -338,13 +338,13 @@
                         <p class="published-date">2 Aug, 2021</p>
                         <p class="description">Reading books always makes The <br>Moments happy</p>
                         <hr>
-                        <a href="/facebook" class="social-icon">
+                        <a href="https://facebook.com" class="social-icon">
                             <img src="{{ url_for('static', filename='media/facebook.svg') }}" alt="facebook-icon">
                         </a>
-                        <a href="/twitter" class="social-icon">
+                        <a href="https://twitter.com" class="social-icon">
                             <img src="{{ url_for('static', filename='media/twitter.svg') }}" alt="twitter-icon">
                         </a>
-                        <a href="/instagram" class="social-icon">
+                        <a href="https://instagram.com" class="social-icon">
                             <img src="{{ url_for('static', filename='media/instagram.svg') }}" alt="instagram">
                         </a>
                     </div>
@@ -353,13 +353,13 @@
                         <p class="published-date">2 Aug, 2021</p>
                         <p class="description">Reading books always makes The <br>Moments happy</p>
                         <hr>
-                        <a href="/facebook" class="social-icon">
+                        <a href="https://facebook.com" class="social-icon">
                             <img src="{{ url_for('static', filename='media/facebook.svg') }}" alt="facebook-icon">
                         </a>
-                        <a href="/twitter" class="social-icon">
+                        <a href="https://twitter.com" class="social-icon">
                             <img src="{{ url_for('static', filename='media/twitter.svg') }}" alt="twitter-icon">
                         </a>
-                        <a href="/instagram" class="social-icon">
+                        <a href="https://instagram.com" class="social-icon">
                             <img src="{{ url_for('static', filename='media/instagram.svg') }}" alt="instagram">
                         </a>
                     </div>
