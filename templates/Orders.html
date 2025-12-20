@@ -38,7 +38,7 @@
   <div class="container">
     <a class="navbar-brand fw-bold" href="#">📚 BookStore</a>
     <div class="ms-auto">
-      <a href="products.html" class="btn btn-outline-secondary btn-sm">Shop More</a>
+      <a href="{{ url_for('books') }}" class="btn btn-outline-secondary btn-sm">Shop More</a>
     </div>
   </div>
 </nav>
@@ -115,9 +115,9 @@
       <div class="col-md-3 mb-3">
         <h6>Company</h6>
         <ul class="list-unstyled">
-          <li><a href="#">About</a></li>
-          <li><a href="#">Contact</a></li>
-          <li><a href="#">Blog</a></li>
+          <li><a href="{{ url_for('home') }}">Homepage</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact</a></li>
+          <li><a href="{{ url_for('home') }}">Blog</a></li>
         </ul>
       </div>
       <div class="col-md-3">

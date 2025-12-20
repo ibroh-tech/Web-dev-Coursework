@@ -79,15 +79,15 @@
       <div class="col-md-3 mb-3">
         <h6>Company</h6>
         <ul class="list-unstyled">
-          <li><a href="#">About</a></li>
-          <li><a href="#">Contact</a></li>
-          <li><a href="#">Blog</a></li>
+          <li><a href="{{ url_for('home') }}">About</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact</a></li>
+          <li><a href="{{ url_for('home') }}">Blog</a></li>
         </ul>
       </div>
       <div class="col-md-3">
         <h6>Support</h6>
         <ul class="list-unstyled">
-          <li><a href="#">FAQs</a></li>
+          <li><a href="{{ url_for('faq') }}">FAQs</a></li>
           <li><a href="#">Privacy Policy</a></li>
           <li><a href="#">Terms</a></li>
         </ul>

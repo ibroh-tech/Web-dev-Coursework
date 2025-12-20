@@ -25,6 +25,10 @@ def books():
 def wishlist():
     return render_template("Wishlist.html")
 
+@app.route('/book-details')
+def book_details():
+    return render_template("BookDetails.html")
+
 @app.route("/cart")
 def cart():
     return render_template("CartPage.html")
