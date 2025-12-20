@@ -3,7 +3,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from database import init_db, get_db
 import os
 from dotenv import load_dotenv
-
+import database
 load_dotenv()
 
 app = Flask(__name__)
@@ -108,6 +108,69 @@ def order_success_page():
 @app.route("/orders")
 def orders():
     return render_template("Orders.html")
+
+
+@app.route("/admin-login", methods=["GET", "POST"])
+def admin_login():
+    if request.method == "GET":
+        # Return the login page HTML
+        return render_template("admin_login.html")
+
+    # POST request - handle login
+    username = request.form["username"]
+    password = request.form["password"]
+
+    admin = database.get_admin_by_username(username)
+
+    if admin and check_password_hash(admin["password"], password):
+        session["admin_logged_in"] = True
+        return redirect(url_for("admin_dashboard"))
+
+    return {"status": "error", "message": "Invalid credentials"}, 401
+
+# -------- Get books --------
+@app.route("/admin-dashboard", methods=["GET"])
+def admin_dashboard():
+    if not session.get("admin_logged_in"):
+        return redirect(url_for('admin_login'))
+
+    books = database.get_all_books()
+
+    # Debug
+    print(f"Fetched {len(books)} books")
+
+    return render_template("admin_dashboard.html", books=books)
+@app.route("/logout")
+def logout():
+    session.pop("admin_logged_in", None)
+    return redirect(url_for('admin_login'))
+
+# -------- Add book --------
+@app.route("/add-book", methods=["POST"])
+def add_book():
+    if not session.get("admin_logged_in"):
+        return {"error": "Unauthorized"}, 401
+
+    data = request.form
+    cover_file = request.files.get("cover")
+    cover_name = None
+
+    if cover_file:
+        os.makedirs("static/covers", exist_ok=True)
+        cover_name = cover_file.filename
+        cover_file.save(f"static/covers/{cover_name}")
+
+    database.insert_book(
+        title=data["title"],
+        author=data["author"],
+        description=data.get("description"),
+        price=data["price"],
+        genre=data.get("genre"),
+        stock=data.get("stock", 0),
+        cover=cover_name
+    )
+
+    return {"status": "success", "message": "Book added"}
 
 if __name__ == "__main__":
     app.run(debug=True)
