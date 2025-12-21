@@ -158,16 +158,25 @@ def get_books_filtered(genre=None, search=None, sort_by='title_asc'):
     query = "SELECT * FROM books WHERE 1=1"
     params = []
 
+    # Debug log initial query
+    print(f"[DEBUG] Initial query: {query}")
+    print(f"[DEBUG] Initial params: {params}")
+
     # Apply genre filter
     if genre:
         query += " AND genre = %s"
         params.append(genre)
+        print(f"[DEBUG] After genre filter - Query: {query}")
+        print(f"[DEBUG] Params after genre: {params}")
 
     # Apply search filter
     if search:
-        query += " AND (title LIKE %s OR author LIKE %s)"
+        query += " AND (title LIKE %s OR author LIKE %s OR genre LIKE %s)"
         search_param = f"%{search}%"
-        params.extend([search_param, search_param])
+        params.extend([search_param, search_param, search_param])
+        print(f"[DEBUG] After search filter - Query: {query}")
+        print(f"[DEBUG] Search term: '{search}'")
+        print(f"[DEBUG] Params after search: {params}")
 
     # Apply sorting
     if sort_by == 'title_asc':
@@ -180,12 +189,22 @@ def get_books_filtered(genre=None, search=None, sort_by='title_asc'):
         query += " ORDER BY price DESC"
     else:
         query += " ORDER BY id DESC"
+    
+    print(f"[DEBUG] Final query: {query}")
+    print(f"[DEBUG] Final params: {params}")
 
-    cursor.execute(query, params)
-    books = cursor.fetchall()
-
-    cursor.close()
-    conn.close()
+    try:
+        cursor.execute(query, params)
+        books = cursor.fetchall()
+        print(f"[DEBUG] Retrieved {len(books)} books from database")
+    except Exception as e:
+        print(f"[ERROR] Database query failed: {str(e)}")
+        print(f"[ERROR] Query was: {query}")
+        print(f"[ERROR] Params were: {params}")
+        books = []
+    finally:
+        cursor.close()
+        conn.close()
 
     return books
 

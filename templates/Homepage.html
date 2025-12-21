@@ -43,12 +43,14 @@
 
                 </div>
                     <div class="header-search">
-                        <div>
-                            <input class="search-input" type="text" id="fname" name="fname" placeholder="Search books">
-                            <img  class="search-icon" src="{{ url_for('static', filename='media/search.svg') }}" alt="search-icon">
-                            </input>
-                        </div>
-
+                        <form action="{{ url_for('books') }}" method="get" class="search-form">
+                            <div class="search-container">
+                                <input class="search-input" type="text" name="search" placeholder="Search by title, author, or genre">
+                                <button type="submit" class="search-button">
+                                    <img src="{{ url_for('static', filename='media/search.svg') }}" alt="Search" class="search-icon">
+                                </button>
+                            </div>
+                        </form>
                     </div>
                     <nav class="header-frame">
                             <a class="btn" href="{{ url_for('login') }}"><img class="btn-img" src="{{ url_for('static', filename='media/account.svg') }}" alt="account-icon"> Account</a>

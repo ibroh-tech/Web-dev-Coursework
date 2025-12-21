@@ -133,17 +133,29 @@ def books():
     genre = request.args.get('genre', None)
     search = request.args.get('search', None)
 
+    # Debug log the received parameters
+    print(f"[DEBUG] Books route - Page: {page}, Sort: {sort_by}, Genre: {genre}, Search: '{search}'")
+
     # Get all books with optional filters
     all_books = database.get_books_filtered(genre=genre, search=search, sort_by=sort_by)
 
+    # Debug log the number of books found
+    print(f"[DEBUG] Found {len(all_books)} books matching the criteria")
+
     # Calculate pagination
     total_books = len(all_books)
-    total_pages = math.ceil(total_books / BOOKS_PER_PAGE)
+    total_pages = max(1, math.ceil(total_books / BOOKS_PER_PAGE))  # Ensure at least 1 page
+
+    # Ensure page is within valid range
+    page = max(1, min(page, total_pages))
 
     # Get books for current page
     start_idx = (page - 1) * BOOKS_PER_PAGE
     end_idx = start_idx + BOOKS_PER_PAGE
     books = all_books[start_idx:end_idx]
+
+    # Debug log pagination info
+    print(f"[DEBUG] Showing books {start_idx + 1} to {min(end_idx, total_books)} of {total_books}")
 
     # Get all genres for filter
     genres = database.get_all_genres()
@@ -155,6 +167,7 @@ def books():
         current_page=page,
         total_pages=total_pages,
         sort_by=sort_by,
+        search=search,
         selected_genre=genre,
         genres=genres
     )
