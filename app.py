@@ -20,6 +20,12 @@ def home():
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
+    if request.method == 'GET':
+        next_url = request.args.get('next')
+        if next_url:
+            session['next_url'] = next_url
+        return render_template('Login.html')
+
     if request.method == 'POST':
         email = request.form['email']
         password = request.form['password']
@@ -39,14 +45,16 @@ def login():
         if user and check_password_hash(user['password'], password):
             session['user_id'] = user['id']
             session['user_name'] = user['name']
-            next_url = request.args.get('next') or session.pop('next_url', None)
+            session['logged_in'] = True
+
+            next_url = request.form.get('next') or request.args.get('next') or session.pop('next_url', None)
             if next_url and next_url.startswith('/'):
                 return redirect(next_url)
             return redirect(url_for('home'))
 
         flash("Invalid email or password", "danger")
 
-    return render_template('Homepage.html')
+    return render_template('Login.html')
 
 
 @app.route('/signup', methods=['GET', 'POST'])

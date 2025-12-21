@@ -99,49 +99,126 @@
                 <div class="books-section" id="books">
                     <div class="books-container">
                         <div class="book-card">
-                        <div class="image-container">
-                            <img class="higher-education" src="{{ url_for('static', filename='media/HigherEducation.svg') }}" alt="book1-img">
-                            <div class="image-text" style="margin-left: 140px; color: blue; font-size: 30px;">Higher Education books</div>
-                        </div>
-{#                            <img class="top-books" src="{{ url_for('static', filename='media/TopBooks.svg') }}" alt="book2-img">#}
+                            <!-- Higher Education Books -->
+                            <div class="image-container category-card"
+                                 onclick="checkLoginAndRedirect('{{ url_for('books', genre='Education')}}')"
+                                 style="cursor: pointer;">
+                                <img class="higher-education"
+                                     src="{{ url_for('static', filename='media/HigherEducation.svg') }}"
+                                     alt="Higher Education books">
+                                <div class="image-text" style="margin-left: 140px; color: blue; font-size: 30px;">
+                                    Higher Education books
+                                </div>
+                            </div>
+
+                            <!-- Explore Top Categories -->
                             <div class="top-books">
                                 <div class="x2">
                                     <h2 style="font-weight:700">Explore our top <br>categories</h2>
                                     <div class="top-books-btn">
-                                        <button style="color: rgba(255, 255, 255, 1);" class="btn-5">View all</button>
+                                        <button style="color: rgba(255, 255, 255, 1); cursor: pointer;"
+                                                class="btn-5"
+                                                onclick="checkLoginAndRedirect('{{ url_for('books') }}')">
+                                            View all
+                                        </button>
                                     </div>
                                 </div>
                             </div>
-                                <div class="management-books">
-                                    <img class="management-books" src="{{ url_for('static', filename='media/Managementbooks.svg') }}" alt="book3-img">
-                                    <div style="margin-left:90px; font-size:30px; color: blue;">Management books</div>
+
+                            <!-- Management Books -->
+                            <div class="management-books category-card"
+                                 onclick="checkLoginAndRedirect('{{ url_for('books', genre='Management') }}')"
+                                 style="cursor: pointer;">
+                                <img class="management-books"
+                                     src="{{ url_for('static', filename='media/Managementbooks.svg') }}"
+                                     alt="Management books">
+                                <div style="margin-left:90px; font-size:30px; color: blue;">
+                                    Management books
                                 </div>
-                            <div class="book-info">
-{#                                <h2 class="book-title">The Hobbit</h2>#}
-{#                                <p class="book-author">J.R.R. Tolkien</p>#}
-{#                                <p class="book-price">$10</p>#}
                             </div>
                         </div>
                     </div>
+
+                    <!-- Second Row of Categories -->
                     <div class="books-container-2">
                         <div class="book-card-2">
-                            <div>
-                                <img src="{{ url_for('static', filename='media/Financebooks.svg') }}" alt="book1-img">
-                                <div style="margin-left: 50px; color: blue; font-size: 30px;">Finance books</div>
+                            <!-- Finance Books -->
+                            <div class="category-card"
+                                 onclick="checkLoginAndRedirect('{{ url_for('books', genre='Finance') }}')"
+                                 style="cursor: pointer;">
+                                <img src="{{ url_for('static', filename='media/Financebooks.svg') }}"
+                                     alt="Finance books">
+                                <div style="margin-left: 50px; color: blue; font-size: 30px;">
+                                    Finance books
+                                </div>
                             </div>
-                            <div>
-                                <img src="{{ url_for('static', filename='media/Engineeringbooks.svg') }}" alt="book2-img">
-                                <div style="margin-left: 50px; color: blue; font-size: 30px;">Engineering books</div>
+
+                            <!-- Engineering Books -->
+                            <div class="category-card"
+                                 onclick="checkLoginAndRedirect('{{ url_for('books', genre='Engineering') }}')"
+                                 style="cursor: pointer;">
+                                <img src="{{ url_for('static', filename='media/Engineeringbooks.svg') }}"
+                                     alt="Engineering books">
+                                <div style="margin-left: 50px; color: blue; font-size: 30px;">
+                                    Engineering books
+                                </div>
                             </div>
-                            <div>
-                                <img style="margin-left: 50px;" src="{{ url_for('static', filename='media/Commercebooks.svg') }}" alt="book3-img">
-                                <div style="margin-left: 100px; color: blue; font-size: 30px;">Commerce books</div>
+
+                            <!-- Commerce Books -->
+                            <div class="category-card"
+                                 onclick="checkLoginAndRedirect('{{ url_for('books', genre='Commerce') }}')"
+                                 style="cursor: pointer;">
+                                <img style="margin-left: 50px;"
+                                     src="{{ url_for('static', filename='media/Commercebooks.svg') }}"
+                                     alt="Commerce books">
+                                <div style="margin-left: 100px; color: blue; font-size: 30px;">
+                                    Commerce books
+                                </div>
                             </div>
-                            <div class="book-info"></div>
                         </div>
                     </div>
                 </div>
             </section>
+
+            <style>
+            /* Add hover effects for category cards */
+            .category-card {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .category-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            }
+
+            .category-card:active {
+                transform: translateY(-2px);
+            }
+
+            /* Make images inside clickable areas also show pointer */
+            .category-card img {
+                cursor: pointer;
+            }
+
+            /* Add hover effect to the text labels */
+            .category-card:hover .image-text,
+            .category-card:hover div[style*="color: blue"] {
+                color: #667eea !important;
+            }
+            </style>
+
+            <script>
+            // This function should be in your main HTML file (already added in home_dynamic.html)
+            function checkLoginAndRedirect(url) {
+                {% if session.get('user_id') %}
+                    // User is logged in, redirect directly
+                    window.location.href = url;
+                {% else %}
+                    // User not logged in, redirect to login with return URL
+                    window.location.href = "{{ url_for('login') }}?next=" + encodeURIComponent(url);
+                {% endif %}
+            }
+            </script>
             <section>
               <div class="e-book-section" style="display: flex; align-items: center; gap: 50px; padding: 50px;">
 
