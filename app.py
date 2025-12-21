@@ -16,7 +16,13 @@ BOOKS_PER_PAGE = 9
 
 @app.route("/")
 def home():
-    return render_template("Homepage.html")
+    new_release_books = database.get_new_release_books(limit=4)
+    featured_book = database.get_random_book()
+    return render_template(
+        "Homepage.html",
+        new_release_books=new_release_books,
+        featured_book=featured_book,
+    )
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -105,6 +111,19 @@ def login_required(f):
     return decorated_function
 
 
+@app.route("/check-user-email", methods=["POST"])
+def check_user_email():
+    """Check if a user with given email exists"""
+    data = request.get_json()
+    email = data.get('email')
+
+    if not email:
+        return jsonify({"exists": False}), 400
+
+    # Check if user exists in database
+    user = database.get_user_by_email(email)
+
+    return jsonify({"exists": user is not None})
 @app.route("/books")
 @login_required
 def books():

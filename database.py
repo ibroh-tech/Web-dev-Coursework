@@ -126,6 +126,18 @@ def get_all_books():
 
     return books
 
+def get_new_release_books(limit=4):
+    conn = get_db()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("SELECT * FROM books ORDER BY id DESC LIMIT %s", (limit,))
+    books = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return books
+
 def insert_book(title, author, description, price, genre, stock, cover):
     db = get_db()
     cursor = db.cursor()
@@ -184,6 +196,20 @@ def get_book_by_id(book_id):
     cursor = conn.cursor(dictionary=True)
 
     cursor.execute("SELECT * FROM books WHERE id = %s", (book_id,))
+    book = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return book
+
+
+def get_random_book():
+    """Get a single random book"""
+    conn = get_db()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("SELECT * FROM books ORDER BY RAND() LIMIT 1")
     book = cursor.fetchone()
 
     cursor.close()

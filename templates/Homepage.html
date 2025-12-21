@@ -235,31 +235,117 @@
                   </p>
 
                   <!-- Email input and button -->
-                  <div class="login-btn" style="margin-top: 20px; display: flex; gap: 10px;">
+                  <form id="ebookLoginForm" onsubmit="handleEbookLogin(event)" style="margin-top: 20px; display: flex; gap: 10px;">
                     <input
                       type="email"
+                      id="ebook-email"
+                      name="email"
                       placeholder="Enter your email address"
+                      required
                       style="flex: 1; height: 60px; padding: 0 15px; font-size: 20px; border-radius: 8px; border: 1px solid #ccc;"
                     >
                     <button
+                      type="submit"
                       class="btn-ebook"
-                      style="background-color: red; color: white; width: 150px; height: 60px; font-size: 18px; border: none; border-radius: 8px; cursor: pointer;"
+                      style="background-color: red; color: white; width: 150px; height: 60px; font-size: 18px; border: none; border-radius: 8px; cursor: pointer; transition: all 0.3s;"
+                      onmouseover="this.style.backgroundColor='#cc0000'"
+                      onmouseout="this.style.backgroundColor='red'"
                     >
-                      Login
+                      {% if session.get('logged_in') %}
+                        Browse
+                      {% else %}
+                        Login
+                      {% endif %}
                     </button>
-                  </div>
+                  </form>
+
+                  <!-- Optional: Show message for logged-in users -->
+                  {% if session.get('logged_in') %}
+                  <p style="margin-top: 15px; color: #28a745; font-size: 14px;">
+                    ✓ You're logged in as {{ session.get('user_email') }}
+                  </p>
+                  {% endif %}
                 </div>
 
                 <!-- Image -->
                 <div class="image" style="flex: 1; margin-left: 500px;">
                   <img
                     src="{{ url_for('static', filename='media/girl-with-books.svg') }}"
-                    alt="book1-img"
+                    alt="Girl with books"
                     style="width: 100%; max-width: 500px;"
                   >
                 </div>
               </div>
             </section>
+
+            <script>
+            function handleEbookLogin(event) {
+              event.preventDefault(); // Prevent default form submission
+
+              const email = document.getElementById('ebook-email').value;
+
+              {% if session.get('logged_in') %}
+                // User is already logged in, go directly to books
+                window.location.href = "{{ url_for('books') }}";
+              {% else %}
+                // User not logged in, check if email exists
+                if (!email) {
+                  alert('Please enter your email address');
+                  return;
+                }
+
+                // Validate email format
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                  alert('Please enter a valid email address');
+                  return;
+                }
+
+                // Check if user exists
+                fetch('/check-user-email', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify({ email: email })
+                })
+                .then(response => response.json())
+                .then(data => {
+                  if (data.exists) {
+                    // User exists, redirect to login with email pre-filled
+                    window.location.href = "{{ url_for('login') }}?email=" + encodeURIComponent(email) + "&next={{ url_for('books') }}";
+                  } else {
+                    // User doesn't exist, offer to sign up
+                    if (confirm('Email not found. Would you like to create an account?')) {
+                      window.location.href = "{{ url_for('signup') }}?email=" + encodeURIComponent(email);
+                    }
+                  }
+                })
+                .catch(error => {
+                  console.error('Error:', error);
+                  // Fallback: Just go to login page
+                  window.location.href = "{{ url_for('login') }}?email=" + encodeURIComponent(email) + "&next={{ url_for('books') }}";
+                });
+              {% endif %}
+            }
+            </script>
+
+            <style>
+            .btn-ebook:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+            }
+
+            .btn-ebook:active {
+              transform: translateY(0);
+            }
+
+            #ebook-email:focus {
+              outline: none;
+              border-color: #667eea;
+              box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+            </style>
             <section>
                 <div>
                     <h1 style="text-align: center;">New release books</h1>
@@ -268,29 +354,24 @@
                 </div>
 
                 <div class="new-released-books" id="newrelease">
-                    <div class="newbooks">
-                        <img style="margin-top: 22px;" src="{{ url_for('static', filename='media/the-mind-connection.svg') }}" alt="book1-img">
-                        <p class="book-name">The mind connection</p>
-                        <p class="book-author">Joyce Meyer</p>
-                    </div>
-                    <div class="newbooks">
-                        <img style="margin-top: 22px;" src="{{ url_for('static', filename='media/the-road-to-recognition.svg') }}" alt="book2-img">
-                        <p class="book-name">The road to Recognition</p>
-                        <p class="book-author">Seth Price / Barry</p>
-                    </div>
-                    <div class="newbooks">
-                        <img style="margin-top: 22px;" src="{{ url_for('static', filename='media/battlefield-of-mind.svg') }}" alt="book2-img">
-                        <p class="book-name">Battlefiled Of Mind</p>
-                        <p class="book-author">Joyce Meyer</p>
-                    </div>
-                    <div class="newbooks">
-                        <img style="margin-top: 22px;" src="{{ url_for('static', filename='media/the-road-to-recognition.svg') }}" alt="book2-img">
-                        <p class="book-name">The road to Recognition</p>
-                        <p class="book-author">Seth Price / Barry</p>
-                    </div>
-                    <div>
-                        <img style="margin-top:47px; margin-left: 56px;" src="{{ url_for('static', filename='media/slider.svg') }}" alt="slider-img">
-                    </div>
+                    {% if new_release_books and new_release_books|length > 0 %}
+                        {% for book in new_release_books %}
+                            <a href="{{ url_for('book_details', book_id=book.id) }}" style="text-decoration: none; color: inherit;">
+                                <div class="newbooks">
+                                    {% if book.cover %}
+                                        <img style="margin-top: 22px;" src="{{ url_for('static', filename='covers/' ~ book.cover) }}" alt="{{ book.title }}">
+                                    {% else %}
+                                        <img style="margin-top: 22px;" src="https://via.placeholder.com/220x300?text={{ book.title|urlencode }}" alt="{{ book.title }}">
+                                    {% endif %}
+                                    <p class="book-name">{{ book.title }}</p>
+                                    <p class="book-author">{{ book.author }}</p>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    {% endif %}
+{#                    <div>#}
+{#                        <img style="margin-top:47px; margin-left: 56px;" src="{{ url_for('static', filename='media/slider.svg') }}" alt="slider-img">#}
+{#                    </div>#}
                 </div>
             </section>
             <hr>
@@ -298,17 +379,31 @@
 {#                <hr style="width: 1750px; height: 5px; background-color: rgba(23, 63, 95, 1);">#}
 
                 <div class="week-container">
-                    <img class="week-img" src="{{ url_for('static', filename='media/birds-gonna-be-happy.svg') }}" alt="week-book-img">
+                    {% if featured_book %}
+                        {% if featured_book.cover %}
+                            <img class="week-img" src="{{ url_for('static', filename='covers/' ~ featured_book.cover) }}" alt="{{ featured_book.title }}">
+                        {% else %}
+                            <img class="week-img" src="https://via.placeholder.com/400x550?text={{ featured_book.title|urlencode }}" alt="{{ featured_book.title }}">
+                        {% endif %}
+                    {% else %}
+                        <img class="week-img" src="{{ url_for('static', filename='media/birds-gonna-be-happy.svg') }}" alt="week-book-img">
+                    {% endif %}
 
                     <div class="week-text">
                         <p class="week-subtitle" style="margin-top: 115px;">Featured book of the week</p>
-                        <h2>Birds gonna be happy</h2>
+                        <h2>{{ featured_book.title if featured_book else 'Birds gonna be happy' }}</h2>
                         <img class="stars" src="{{ url_for('static', filename='media/starts.svg') }}" alt="starts-for-book">
                         <p style="color: rgba(118, 112, 112, 1); font-family: Inter; font-size: 18px; margin-top: 53px; font-weight: 400; line-height: 30px; letter-spacing: 1.29px; text-align: left;">
                             Jump start your book reading by quickly checking the popular book <br>
                             categories. 1000+ books are published by different authors every day. Buy your <br> favourite books on TreeBooks today!
                         </p>
-                        <button class="week-btn" style="margin-top: 13px; width: 197px; height:61px; font-size:25px; box-sizing: border-box; border-radius: 7px;">View more</button>
+                        {% if featured_book %}
+                            <a href="{{ url_for('book_details', book_id=featured_book.id) }}" style="text-decoration: none; color: inherit;">
+                                <button class="week-btn" style="margin-top: 13px; width: 197px; height:61px; font-size:25px; box-sizing: border-box; border-radius: 7px;">View more</button>
+                            </a>
+                        {% else %}
+                            <button class="week-btn" style="margin-top: 13px; width: 197px; height:61px; font-size:25px; box-sizing: border-box; border-radius: 7px;">View more</button>
+                        {% endif %}
                     </div>
                 </div>
             </section>
@@ -331,10 +426,11 @@
                             new books. 5 random users are chosen and get free subscription <br>
                             for one year!
                         </p>
-
-                        <button style="width:197px; height:61px; border-radius:7px; margin-top:40px;">
-                            View more >>>
-                        </button>
+                        <a href="{{ url_for('books') }}">
+                            <button style="width:197px; height:61px; border-radius:7px; margin-top:40px;">
+                                View more >>>
+                            </button>
+                        </a>
                     </div>
 
                     <!-- RIGHT: COMING BOOKS IMAGE -->
