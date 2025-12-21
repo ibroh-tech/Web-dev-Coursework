@@ -91,6 +91,99 @@ def insert_book(title, author, description, price, genre, stock, cover):
     cursor.close()
     db.close()
 
+
+def get_books_filtered(genre=None, search=None, sort_by='title_asc'):
+    """Get books with optional filters and sorting"""
+    conn = get_db()
+    cursor = conn.cursor(dictionary=True)
+
+    query = "SELECT * FROM books WHERE 1=1"
+    params = []
+
+    # Apply genre filter
+    if genre:
+        query += " AND genre = %s"
+        params.append(genre)
+
+    # Apply search filter
+    if search:
+        query += " AND (title LIKE %s OR author LIKE %s)"
+        search_param = f"%{search}%"
+        params.extend([search_param, search_param])
+
+    # Apply sorting
+    if sort_by == 'title_asc':
+        query += " ORDER BY title ASC"
+    elif sort_by == 'title_desc':
+        query += " ORDER BY title DESC"
+    elif sort_by == 'price_asc':
+        query += " ORDER BY price ASC"
+    elif sort_by == 'price_desc':
+        query += " ORDER BY price DESC"
+    else:
+        query += " ORDER BY id DESC"
+
+    cursor.execute(query, params)
+    books = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return books
+
+
+def get_book_by_id(book_id):
+    """Get a single book by ID"""
+    conn = get_db()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("SELECT * FROM books WHERE id = %s", (book_id,))
+    book = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return book
+
+
+def get_books_by_genre(genre, limit=4, exclude_id=None):
+    """Get books by genre for related books section"""
+    conn = get_db()
+    cursor = conn.cursor(dictionary=True)
+
+    if exclude_id:
+        cursor.execute(
+            "SELECT * FROM books WHERE genre = %s AND id != %s LIMIT %s",
+            (genre, exclude_id, limit)
+        )
+    else:
+        cursor.execute(
+            "SELECT * FROM books WHERE genre = %s LIMIT %s",
+            (genre, limit)
+        )
+
+    books = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return books
+
+
+def get_all_genres():
+    """Get list of all unique genres"""
+    conn = get_db()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("SELECT DISTINCT genre FROM books WHERE genre IS NOT NULL ORDER BY genre")
+    genres = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return [g['genre'] for g in genres]
+
+
 def get_db():
     return mysql.connector.connect(
         host=os.getenv("DB_HOST"),

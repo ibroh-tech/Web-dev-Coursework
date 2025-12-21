@@ -66,7 +66,7 @@
         <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">Home</a></li>
         <li class="nav-item"><a class="nav-link active" href="{{ url_for('books') }}">Books</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ url_for('wishlist') }}">Wishlist</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ url_for('cart') }}">Cart</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('books') }}">Cart</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
       </ul>
     </div>
@@ -107,75 +107,121 @@
         </div>
       </div>
     </aside>
+            <!-- Products -->
+        <section class="col-lg-9">
+          <div class="d-flex justify-content-between mb-3">
+            <span>Showing {{ books|length }} of {{ total_books }} results</span>
+            <form method="GET" action="{{ url_for('books') }}">
+              <select class="form-select w-auto" name="sort" onchange="this.form.submit()">
+                <option value="title_asc" {% if sort_by == 'title_asc' %}selected{% endif %}>Sort by A–Z</option>
+                <option value="title_desc" {% if sort_by == 'title_desc' %}selected{% endif %}>Sort by Z–A</option>
+                <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+              </select>
+            </form>
+          </div>
 
-    <!-- Products -->
-    <section class="col-lg-9">
-      <div class="d-flex justify-content-between mb-3">
-        <span>Showing 1–9 of 26 results</span>
-        <select class="form-select w-auto">
-          <option>Sort by A–Z</option>
-          <option>Price: Low to High</option>
-          <option>Price: High to Low</option>
-        </select>
-      </div>
-
-      <div class="row g-4">
-          <a href="{{ url_for('book_details') }}">
-        <!-- Product -->
-            <div class="col-sm-6 col-md-4">
-              <div class="card product-card h-100">
-                <img src="https://via.placeholder.com/300x400" class="card-img-top" alt="Book">
-                <div class="card-body text-center">
-                  <h6 class="card-title">Simple Way of Life</h6>
-                  <p class="text-muted small">Amor Ramsay</p>
-                  <p class="price">$40.00</p>
-                  <button class="btn btn-sm btn-outline-primary">Add to Cart</button>
-                </div>
-              </div>
-          </a>
-        </div>
-
-        <div class="col-sm-6 col-md-4">
-            <a href="{{ url_for('book_details') }}">
-                <div class="card product-card h-100">
-                    <img src="https://via.placeholder.com/300x400" class="card-img-top" alt="Book">
-                    <div class="card-body text-center">
-                      <h6 class="card-title">Great Travel at Desert</h6>
-                      <p class="text-muted small">Sandh Hwdgy</p>
-                      <p class="price">$38.00</p>
-                      <button class="btn btn-sm btn-outline-primary">Add to Cart</button>
+          <div class="row g-4">
+            {% if books %}
+              {% for book in books %}
+                <div class="col-sm-6 col-md-4">
+                  <a href="{{ url_for('book_details', book_id=book.id) }}" style="text-decoration: none; color: inherit;">
+                    <div class="card product-card h-100">
+                      {% if book.cover %}
+                        <img src="{{ url_for('static', filename='covers/' ~ book.cover) }}" class="card-img-top" alt="{{ book.title }}" style="height: 350px; object-fit: cover;">
+                      {% else %}
+                        <img src="https://via.placeholder.com/300x400?text={{ book.title|urlencode }}" class="card-img-top" alt="{{ book.title }}">
+                      {% endif %}
+                      <div class="card-body text-center">
+                        <h6 class="card-title">{{ book.title }}</h6>
+                        <p class="text-muted small">{{ book.author }}</p>
+                        <p class="price">${{ book.price }}</p>
+                        {% if book.stock > 0 %}
+                          <button class="btn btn-sm btn-outline-primary" onclick="event.preventDefault(); addToCart({{ book.id }})">Add to Cart</button>
+                        {% else %}
+                          <button class="btn btn-sm btn-secondary" disabled>Out of Stock</button>
+                        {% endif %}
+                      </div>
                     </div>
+                  </a>
                 </div>
-            </a>
-
-        </div>
-
-        <div class="col-sm-6 col-md-4">
-            <a href="{{ url_for('book_details') }}">
-              <div class="card product-card h-100">
-                <img src="https://via.placeholder.com/300x400" class="card-img-top" alt="Book">
-                <div class="card-body text-center">
-                  <h6 class="card-title">The Lady Beauty</h6>
-                  <p class="text-muted small">Arthur Doyle</p>
-                  <p class="price">$45.00</p>
-                  <button class="btn btn-sm btn-outline-primary">Add to Cart</button>
+              {% endfor %}
+            {% else %}
+              <div class="col-12">
+                <div class="alert alert-info text-center">
+                  <h5>No books found</h5>
+                  <p>Try adjusting your filters or check back later.</p>
                 </div>
               </div>
-            </a>
-        </div>
-      </div>
+            {% endif %}
+          </div>
 
-      <!-- Pagination -->
-      <nav class="mt-5">
-        <ul class="pagination justify-content-center">
-          <li class="page-item"><a class="page-link" href="#">Previous</a></li>
-          <li class="page-item active"><a class="page-link" href="#">1</a></li>
-          <li class="page-item"><a class="page-link" href="#">2</a></li>
-          <li class="page-item"><a class="page-link" href="#">3</a></li>
-          <li class="page-item"><a class="page-link" href="#">Next</a></li>
-        </ul>
-      </nav>
-    </section>
+          <!-- Pagination -->
+          {% if total_pages > 1 %}
+          <nav class="mt-5">
+            <ul class="pagination justify-content-center">
+              <!-- Previous Button -->
+              <li class="page-item {% if current_page == 1 %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('books', page=current_page-1, sort=sort_by, genre=selected_genre) if current_page > 1 else '#' }}">Previous</a>
+              </li>
+
+              <!-- Page Numbers -->
+              {% for page_num in range(1, total_pages + 1) %}
+                {% if page_num == current_page %}
+                  <li class="page-item active"><a class="page-link" href="#">{{ page_num }}</a></li>
+                {% elif page_num <= 2 or page_num > total_pages - 2 or (page_num >= current_page - 1 and page_num <= current_page + 1) %}
+                  <li class="page-item"><a class="page-link" href="{{ url_for('shop', page=page_num, sort=sort_by, genre=selected_genre) }}">{{ page_num }}</a></li>
+                {% elif page_num == current_page - 2 or page_num == current_page + 2 %}
+                  <li class="page-item disabled"><a class="page-link" href="#">...</a></li>
+                {% endif %}
+              {% endfor %}
+
+              <!-- Next Button -->
+              <li class="page-item {% if current_page == total_pages %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('shop', page=current_page+1, sort=sort_by, genre=selected_genre) if current_page < total_pages else '#' }}">Next</a>
+              </li>
+            </ul>
+          </nav>
+          {% endif %}
+        </section>
+
+        <script>
+        function addToCart(bookId) {
+          fetch('/add-to-cart', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ book_id: bookId })
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.status === 'success') {
+              alert('Book added to cart!');
+              // Update cart count in navbar if you have one
+              updateCartCount();
+            } else {
+              alert('Error: ' + data.message);
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            alert('Failed to add to cart');
+          });
+        }
+
+        function updateCartCount() {
+          fetch('/cart-count')
+            .then(response => response.json())
+            .then(data => {
+              // Update cart badge in navbar
+              const cartBadge = document.querySelector('.cart-count');
+              if (cartBadge) {
+                cartBadge.textContent = data.count;
+              }
+            });
+        }
+        </script>
 
   </div>
 </div>

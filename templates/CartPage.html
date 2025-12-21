@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='CartPage.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='CartPage.css') }}">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shopping Cart</title>
 </head>
 <body>
 
   <header>
-    <div class="logo"></div>
+    <div class="logo">📚 BookStore</div>
     <nav>
       <a href="{{ url_for('home') }}">Home</a>
       <a href="{{ url_for('books') }}">Books</a>
@@ -23,6 +23,8 @@
 
     <div class="cart">
       <h2>Your Shopping Cart</h2>
+
+      {% if cart_items and cart_items|length > 0 %}
       <table>
         <thead>
           <tr>
@@ -34,74 +36,197 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
+          {% for item in cart_items %}
+          <tr id="cart-item-{{ item.book.id }}">
             <td>
               <div class="product">
-                <img src="" />
+                {% if item.book.cover %}
+                  <img src="{{ url_for('static', filename='covers/' ~ item.book.cover) }}" alt="{{ item.book.title }}" />
+                {% else %}
+                  <img src="https://via.placeholder.com/120x180?text={{ item.book.title|urlencode }}" alt="{{ item.book.title }}" />
+                {% endif %}
                 <div>
-                  <h4>Simple Way Of Piece Life</h4>
-                  <p>Amor Ramsay</p>
+                  <h4>{{ item.book.title }}</h4>
+                  <p>{{ item.book.author }}</p>
                 </div>
               </div>
             </td>
-            <td>$40.00</td>
+            <td class="price">${{ item.book.price }}</td>
             <td>
               <div class="qty">
-                <button>-</button>
-                <input type="text" value="1" />
-                <button>+</button>
+                <button onclick="updateQuantity({{ item.book.id }}, {{ item.quantity - 1 }}, {{ item.book.stock }})">-</button>
+                <input type="text" value="{{ item.quantity }}" readonly id="qty-{{ item.book.id }}" />
+                <button onclick="updateQuantity({{ item.book.id }}, {{ item.quantity + 1 }}, {{ item.book.stock }})">+</button>
               </div>
             </td>
-            <td>$40.00</td>
-            <td class="remove">✕</td>
+            <td class="item-total" id="total-{{ item.book.id }}">${{ "%.2f"|format(item.subtotal) }}</td>
+            <td class="remove" onclick="removeFromCart({{ item.book.id }})" style="cursor: pointer;">✕</td>
           </tr>
-
-          <tr>
-            <td>
-              <div class="product">
-                <img src="https://via.placeholder.com/120x180" />
-                <div>
-                  <h4>The Lady Beauty Scarlett</h4>
-                  <p>Arthur Doyle</p>
-                </div>
-              </div>
-            </td>
-            <td>$45.00</td>
-            <td>
-              <div class="qty">
-                <button>-</button>
-                <input type="text" value="2" />
-                <button>+</button>
-              </div>
-            </td>
-            <td>$90.00</td>
-            <td class="remove">✕</td>
-          </tr>
+          {% endfor %}
         </tbody>
       </table>
+
+      <div style="margin-top: 20px;">
+        <button onclick="clearCart()" style="padding: 10px 20px; background: #dc3545; color: white; border: none; border-radius: 5px; cursor: pointer;">
+          Clear Cart
+        </button>
+      </div>
+
+      {% else %}
+      <!-- Empty Cart Message -->
+      <div style="text-align: center; padding: 60px 20px;">
+        <div style="font-size: 80px; margin-bottom: 20px;">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p style="color: #666; margin-bottom: 30px;">Add some books to get started!</p>
+        <a href="{{ url_for('books') }}" style="display: inline-block; padding: 12px 30px; background: #667eea; color: white; text-decoration: none; border-radius: 5px;">
+          Browse Books
+        </a>
+      </div>
+      {% endif %}
     </div>
 
+    {% if cart_items and cart_items|length > 0 %}
     <div class="summary">
       <h3>Cart Summary</h3>
       <div class="summary-row">
         <span>Subtotal</span>
-        <span>$130.00</span>
+        <span id="subtotal">${{ "%.2f"|format(subtotal) }}</span>
       </div>
       <div class="summary-row">
         <span>Shipping</span>
-        <span>$10.00</span>
+        <span id="shipping">${{ "%.2f"|format(shipping) }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Tax ({{ tax_rate * 100 }}%)</span>
+        <span id="tax">${{ "%.2f"|format(tax) }}</span>
       </div>
       <div class="summary-row total">
         <span>Total</span>
-        <span>$140.00</span>
+        <span id="grand-total">${{ "%.2f"|format(total) }}</span>
       </div>
-        <a href="{{ url_for('checkout') }}">
-            <button class="checkout">Proceed to Checkout</button>
-        </a>
-      <a href="#" class="continue">← Continue Shopping</a>
+      <a href="{{ url_for('checkout') }}">
+        <button class="checkout">Proceed to Checkout</button>
+      </a>
+      <a href="{{ url_for('books') }}" class="continue">← Continue Shopping</a>
     </div>
+    {% endif %}
 
   </div>
+
+  <script>
+    function updateQuantity(bookId, newQuantity, maxStock) {
+      // Validate quantity
+      if (newQuantity < 1) {
+        alert('Quantity must be at least 1');
+        return;
+      }
+
+      if (newQuantity > maxStock) {
+        alert(`Only ${maxStock} items available in stock`);
+        return;
+      }
+
+      // Send update request
+      fetch('/update-cart-quantity', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          book_id: bookId,
+          quantity: newQuantity
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'success') {
+          // Reload page to update all totals
+          location.reload();
+        } else {
+          alert(data.message || 'Failed to update quantity');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('Failed to update quantity');
+      });
+    }
+
+    function removeFromCart(bookId) {
+      if (!confirm('Remove this item from your cart?')) {
+        return;
+      }
+
+      fetch('/remove-from-cart', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ book_id: bookId })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'success') {
+          // Remove the row from table
+          const row = document.getElementById(`cart-item-${bookId}`);
+          if (row) {
+            row.remove();
+          }
+
+          // Reload page to update totals
+          location.reload();
+        } else {
+          alert('Failed to remove item');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('Failed to remove item');
+      });
+    }
+
+    function clearCart() {
+      if (!confirm('Are you sure you want to clear your entire cart?')) {
+        return;
+      }
+
+      fetch('/clear-cart', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'success') {
+          location.reload();
+        } else {
+          alert('Failed to clear cart');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('Failed to clear cart');
+      });
+    }
+
+    // Update cart count in header if you have a cart badge
+    function updateCartCount() {
+      fetch('/cart-count')
+        .then(response => response.json())
+        .then(data => {
+          const cartBadge = document.querySelector('.cart-count');
+          if (cartBadge) {
+            cartBadge.textContent = data.count;
+          }
+        });
+    }
+
+    // Call on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCartCount();
+    });
+  </script>
 
 </body>
 </html>
