@@ -202,7 +202,6 @@
                 cursor: pointer;
             }
 
-            /* Add hover effect to the text labels */
             .category-card:hover .image-text,
             .category-card:hover div[style*="color: blue"] {
                 color: #667eea !important;
@@ -210,10 +209,8 @@
             </style>
 
             <script>
-            // This function should be in your main HTML file (already added in home_dynamic.html)
             function checkLoginAndRedirect(url) {
                 {% if session.get('user_id') %}
-                    // User is logged in, redirect directly
                     window.location.href = url;
                 {% else %}
                     // User not logged in, redirect to login with return URL
@@ -317,7 +314,6 @@
                     // User exists, redirect to login with email pre-filled
                     window.location.href = "{{ url_for('login') }}?email=" + encodeURIComponent(email) + "&next={{ url_for('books') }}";
                   } else {
-                    // User doesn't exist, offer to sign up
                     if (confirm('Email not found. Would you like to create an account?')) {
                       window.location.href = "{{ url_for('signup') }}?email=" + encodeURIComponent(email);
                     }

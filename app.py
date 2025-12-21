@@ -120,7 +120,6 @@ def check_user_email():
     if not email:
         return jsonify({"exists": False}), 400
 
-    # Check if user exists in database
     user = database.get_user_by_email(email)
 
     return jsonify({"exists": user is not None})
@@ -315,7 +314,6 @@ def cart_count():
     return jsonify({"count": count})
 
 
-# Add these routes to your app.py
 
 @app.route("/wishlist")
 @login_required
@@ -427,7 +425,6 @@ def faq():
     return render_template("FAQpage.html")
 
 
-# Add these routes to your app.py
 
 @app.route("/checkout")
 @login_required
@@ -538,7 +535,6 @@ def place_order():
     total = subtotal + shipping + tax
 
     try:
-        # Create order in database
         order_id = database.create_order(
             first_name=first_name,
             last_name=last_name,

@@ -329,7 +329,6 @@ def get_order_by_id(order_id):
     if order:
         items_cursor = conn.cursor(dictionary=True)
         items_cursor.execute("SELECT * FROM order_items WHERE order_id = %s", (order_id,))
-        # ⚠️ Change 'items' to 'order_items' to avoid conflict!
         order['order_items'] = items_cursor.fetchall()
         items_cursor.close()
 
