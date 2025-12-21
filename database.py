@@ -53,6 +53,52 @@ def init_db():
         )
     """)
 
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS orders (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            first_name VARCHAR(100) NOT NULL,
+            last_name VARCHAR(100) NOT NULL,
+            email VARCHAR(255) NOT NULL,
+            phone VARCHAR(20) NOT NULL,
+            address VARCHAR(255) NOT NULL,
+            city VARCHAR(100) NOT NULL,
+            postal_code VARCHAR(20) NOT NULL,
+            country VARCHAR(100) NOT NULL,
+            notes TEXT,
+            payment_method VARCHAR(50) NOT NULL,
+            subtotal DECIMAL(10, 2) NOT NULL,
+            shipping DECIMAL(10, 2) NOT NULL,
+            tax DECIMAL(10, 2) NOT NULL,
+            total DECIMAL(10, 2) NOT NULL,
+            status ENUM('pending', 'processing', 'shipped', 'delivered', 'cancelled') DEFAULT 'pending',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            INDEX idx_email (email),
+            INDEX idx_status (status),
+            INDEX idx_created_at (created_at)
+        )
+    """)
+
+    # 8️⃣ Create order_items table with foreign keys
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS order_items (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            order_id INT NOT NULL,
+            book_id INT NOT NULL,
+            title VARCHAR(255) NOT NULL,
+            price DECIMAL(10, 2) NOT NULL,
+            quantity INT NOT NULL,
+            subtotal DECIMAL(10, 2) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+            FOREIGN KEY (book_id) REFERENCES books(id),
+            INDEX idx_order_id (order_id),
+            INDEX idx_book_id (book_id)
+        )
+    """)
+
+
+
     conn.commit()
     cursor.close()
     conn.close()
@@ -183,6 +229,143 @@ def get_all_genres():
 
     return [g['genre'] for g in genres]
 
+
+# Add these functions to your database.py
+
+def create_order(first_name, last_name, email, phone, address, city, postal_code,
+                 country, notes, payment_method, subtotal, shipping, tax, total, items):
+    """Create a new order with order items"""
+    conn = get_db()
+    cursor = conn.cursor()
+
+    try:
+        # Insert order
+        cursor.execute("""
+                       INSERT INTO orders (first_name, last_name, email, phone, address, city,
+                                           postal_code, country, notes, payment_method,
+                                           subtotal, shipping, tax, total, status)
+                       VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                       """, (
+                           first_name, last_name, email, phone, address, city,
+                           postal_code, country, notes, payment_method,
+                           subtotal, shipping, tax, total, 'pending'
+                       ))
+
+        order_id = cursor.lastrowid
+
+        # Insert order items
+        for item in items:
+            cursor.execute("""
+                           INSERT INTO order_items (order_id, book_id, title, price, quantity, subtotal)
+                           VALUES (%s, %s, %s, %s, %s, %s)
+                           """, (
+                               order_id, item['book_id'], item['title'],
+                               item['price'], item['quantity'], item['subtotal']
+                           ))
+
+        conn.commit()
+        return order_id
+
+    except Exception as e:
+        conn.rollback()
+        raise e
+    finally:
+        cursor.close()
+        conn.close()
+
+
+def get_order_by_id(order_id):
+    conn = get_db()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("SELECT * FROM orders WHERE id = %s", (order_id,))
+    order = cursor.fetchone()
+
+    if order:
+        items_cursor = conn.cursor(dictionary=True)
+        items_cursor.execute("SELECT * FROM order_items WHERE order_id = %s", (order_id,))
+        # ⚠️ Change 'items' to 'order_items' to avoid conflict!
+        order['order_items'] = items_cursor.fetchall()
+        items_cursor.close()
+
+    cursor.close()
+    conn.close()
+    return order
+
+def get_orders_by_email(email):
+    """Get all orders for a specific email"""
+    conn = get_db()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("""
+                   SELECT *
+                   FROM orders
+                   WHERE email = %s
+                   ORDER BY created_at DESC
+                   """, (email,))
+
+    orders = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return orders
+
+
+def get_all_orders():
+    """Get all orders (for admin)"""
+    conn = get_db()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("""
+                   SELECT *
+                   FROM orders
+                   ORDER BY created_at DESC
+                   """)
+
+    orders = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return orders
+
+
+def update_order_status(order_id, status):
+    """Update order status"""
+    conn = get_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+                   UPDATE orders
+                   SET status     = %s,
+                       updated_at = CURRENT_TIMESTAMP
+                   WHERE id = %s
+                   """, (status, order_id))
+
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+
+def update_book_stock(book_id, quantity):
+    """Decrease book stock after purchase"""
+    conn = get_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+                   UPDATE books
+                   SET stock = stock - %s
+                   WHERE id = %s
+                     AND stock >= %s
+                   """, (quantity, book_id, quantity))
+
+    affected_rows = cursor.rowcount
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+    return affected_rows > 0
 
 def get_db():
     return mysql.connector.connect(

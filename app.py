@@ -16,7 +16,7 @@ BOOKS_PER_PAGE = 9
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("Homepage.html")
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -39,11 +39,14 @@ def login():
         if user and check_password_hash(user['password'], password):
             session['user_id'] = user['id']
             session['user_name'] = user['name']
+            next_url = request.args.get('next') or session.pop('next_url', None)
+            if next_url and next_url.startswith('/'):
+                return redirect(next_url)
             return redirect(url_for('home'))
 
         flash("Invalid email or password", "danger")
 
-    return render_template('Login.html')
+    return render_template('Homepage.html')
 
 
 @app.route('/signup', methods=['GET', 'POST'])
@@ -80,8 +83,22 @@ def signup():
 def contact():
     return render_template("ContactUs.html")
 
+from functools import wraps
+
+def login_required(f):
+    """Decorator to require login for routes"""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not session.get('user_id'):
+            flash('Please login to access this page', 'warning')
+            session['next_url'] = request.full_path
+            return redirect(url_for('login', next=request.full_path))
+        return f(*args, **kwargs)
+    return decorated_function
+
 
 @app.route("/books")
+@login_required
 def books():
     # Get query parameters
     page = request.args.get('page', 1, type=int)
@@ -117,6 +134,7 @@ def books():
 
 
 @app.route("/book/<int:book_id>")
+@login_required
 def book_details(book_id):
     book = database.get_book_by_id(book_id)
 
@@ -130,6 +148,7 @@ def book_details(book_id):
 
 
 @app.route("/add-to-cart", methods=["POST"])
+@login_required
 def add_to_cart():
     data = request.get_json()
     book_id = data.get('book_id')
@@ -152,15 +171,8 @@ def add_to_cart():
 
     return jsonify({"status": "success", "message": "Book added to cart"})
 
-
-# @app.route("/cart-count")
-# def cart_count():
-#     cart = session.get('cart', {})
-#     count = sum(cart.values())
-#     return jsonify({"count": count})
-#
-
 @app.route("/cart")
+@login_required
 def view_cart():
     """Display shopping cart with calculations"""
     cart = session.get('cart', {})
@@ -201,6 +213,7 @@ def view_cart():
 
 
 @app.route("/update-cart-quantity", methods=["POST"])
+@login_required
 def update_cart_quantity():
     """Update quantity of item in cart"""
     data = request.get_json()
@@ -229,6 +242,7 @@ def update_cart_quantity():
 
 
 @app.route("/remove-from-cart", methods=["POST"])
+@login_required
 def remove_from_cart():
     """Remove item from cart"""
     data = request.get_json()
@@ -245,6 +259,7 @@ def remove_from_cart():
 
 
 @app.route("/clear-cart", methods=["POST"])
+@login_required
 def clear_cart():
     """Clear all items from cart"""
     session['cart'] = {}
@@ -260,17 +275,286 @@ def cart_count():
     return jsonify({"count": count})
 
 
-@app.route('/wishlist')
-def wishlist():
-    return render_template("Wishlist.html")
+# Add these routes to your app.py
+
+@app.route("/wishlist")
+@login_required
+def view_wishlist():
+    """Display wishlist page with all wishlist items"""
+    wishlist = session.get('wishlist', [])
+    wishlist_items = []
+
+    # Get book details for each item in wishlist
+    for book_id in wishlist:
+        book = database.get_book_by_id(int(book_id))
+        if book:
+            wishlist_items.append(book)
+
+    return render_template("wishlist.html", wishlist_items=wishlist_items)
+
+
+@app.route("/toggle-wishlist", methods=["POST"])
+@login_required
+def toggle_wishlist():
+    """Add or remove book from wishlist"""
+    data = request.get_json()
+    book_id = str(data.get('book_id'))
+
+    # Initialize wishlist in session if not exists
+    if 'wishlist' not in session:
+        session['wishlist'] = []
+
+    wishlist = session['wishlist']
+
+    # Toggle: remove if exists, add if doesn't exist
+    if book_id in wishlist:
+        wishlist.remove(book_id)
+        status = 'removed'
+    else:
+        wishlist.append(book_id)
+        status = 'added'
+
+    session['wishlist'] = wishlist
+    session.modified = True
+
+    return jsonify({"status": status})
+
+
+@app.route("/wishlist-count")
+def wishlist_count():
+    """Get number of items in wishlist"""
+    wishlist = session.get('wishlist', [])
+    return jsonify({"count": len(wishlist)})
+
+
+@app.route("/wishlist-status")
+def wishlist_status():
+    """Check if a book is in wishlist"""
+    book_id = str(request.args.get('book_id'))
+    wishlist = session.get('wishlist', [])
+    return jsonify({"in_wishlist": book_id in wishlist})
+
+
+@app.route("/clear-wishlist", methods=["POST"])
+@login_required
+def clear_wishlist():
+    """Clear all items from wishlist"""
+    session['wishlist'] = []
+    session.modified = True
+    return jsonify({"status": "success"})
+
+
+@app.route("/move-to-cart", methods=["POST"])
+@login_required
+def move_to_cart():
+    """Move item from wishlist to cart"""
+    data = request.get_json()
+    book_id = str(data.get('book_id'))
+
+    # Add to cart
+    if 'cart' not in session:
+        session['cart'] = {}
+
+    cart = session['cart']
+
+    # Check if book exists and has stock
+    book = database.get_book_by_id(int(book_id))
+    if not book:
+        return jsonify({"status": "error", "message": "Book not found"}), 404
+
+    if book['stock'] < 1:
+        return jsonify({"status": "error", "message": "Book is out of stock"}), 400
+
+    # Add to cart
+    if book_id in cart:
+        cart[book_id] += 1
+    else:
+        cart[book_id] = 1
+
+    # Remove from wishlist
+    wishlist = session.get('wishlist', [])
+    if book_id in wishlist:
+        wishlist.remove(book_id)
+        session['wishlist'] = wishlist
+
+    session['cart'] = cart
+    session.modified = True
+
+    return jsonify({"status": "success", "message": "Moved to cart"})
 
 @app.route("/faq")
 def faq():
     return render_template("FAQpage.html")
 
+
+# Add these routes to your app.py
+
 @app.route("/checkout")
+@login_required
 def checkout():
-    return render_template("Checkout.html")
+    """Display checkout page with cart items"""
+    cart = session.get('cart', {})
+
+    # Check if cart is empty
+    if not cart:
+        return redirect(url_for('view_cart'))
+
+    cart_items = []
+    subtotal = 0
+
+    # Get all cart items with book details
+    for book_id, quantity in cart.items():
+        book = database.get_book_by_id(int(book_id))
+        if book:
+            # Verify stock is still available
+            if book['stock'] < quantity:
+                flash(f"Sorry, only {book['stock']} copies of '{book['title']}' are available.", 'warning')
+                # Update cart quantity to available stock
+                cart[book_id] = book['stock']
+                session['cart'] = cart
+                session.modified = True
+
+            item_subtotal = float(book['price']) * quantity
+            cart_items.append({
+                'book': book,
+                'quantity': quantity,
+                'subtotal': item_subtotal
+            })
+            subtotal += item_subtotal
+
+    # Calculate shipping (free shipping over $100, otherwise $10)
+    shipping = 0 if subtotal >= 100 else 10.00
+
+    # Calculate tax (10%)
+    tax_rate = 0.10
+    tax = subtotal * tax_rate
+
+    # Calculate total
+    total = subtotal + shipping + tax
+
+    return render_template(
+        "checkout.html",
+        cart_items=cart_items,
+        subtotal=subtotal,
+        shipping=shipping,
+        tax=tax,
+        tax_rate=tax_rate,
+        total=total
+    )
+
+
+@app.route("/place-order", methods=["POST"])
+@login_required
+def place_order():
+    """Process order and save to database"""
+
+    # Get cart
+    cart = session.get('cart', {})
+    if not cart:
+        return jsonify({"status": "error", "message": "Cart is empty"}), 400
+
+    # Get form data
+    first_name = request.form.get('first_name')
+    last_name = request.form.get('last_name')
+    email = request.form.get('email')
+    phone = request.form.get('phone')
+    address = request.form.get('address')
+    city = request.form.get('city')
+    postal_code = request.form.get('postal_code')
+    country = request.form.get('country')
+    notes = request.form.get('notes', '')
+    payment_method = request.form.get('payment_method')
+
+    # Validate required fields
+    if not all([first_name, last_name, email, phone, address, city, postal_code, country, payment_method]):
+        return jsonify({"status": "error", "message": "Please fill in all required fields"}), 400
+
+    # Calculate totals
+    cart_items = []
+    subtotal = 0
+
+    for book_id, quantity in cart.items():
+        book = database.get_book_by_id(int(book_id))
+        if book:
+            # Check stock availability
+            if book['stock'] < quantity:
+                return jsonify({
+                    "status": "error",
+                    "message": f"Sorry, only {book['stock']} copies of '{book['title']}' are available."
+                }), 400
+
+            item_subtotal = float(book['price']) * quantity
+            cart_items.append({
+                'book_id': book['id'],
+                'title': book['title'],
+                'price': float(book['price']),
+                'quantity': quantity,
+                'subtotal': item_subtotal
+            })
+            subtotal += item_subtotal
+
+    shipping = 0 if subtotal >= 100 else 10.00
+    tax = subtotal * 0.10
+    total = subtotal + shipping + tax
+
+    try:
+        # Create order in database
+        order_id = database.create_order(
+            first_name=first_name,
+            last_name=last_name,
+            email=email,
+            phone=phone,
+            address=address,
+            city=city,
+            postal_code=postal_code,
+            country=country,
+            notes=notes,
+            payment_method=payment_method,
+            subtotal=subtotal,
+            shipping=shipping,
+            tax=tax,
+            total=total,
+            items=cart_items
+        )
+
+        # Update stock for each book
+        for item in cart_items:
+            database.update_book_stock(item['book_id'], item['quantity'])
+
+        # Clear cart
+        session['cart'] = {}
+        session.modified = True
+
+        # Return success with order ID
+        return jsonify({
+            "status": "success",
+            "message": "Order placed successfully",
+            "order_id": order_id,
+            "redirect_url": url_for('order_success', order_id=order_id)
+        })
+
+    except Exception as e:
+        print(f"Error placing order: {e}")
+        return jsonify({"status": "error", "message": "Failed to place order. Please try again."}), 500
+
+
+@app.route("/order-success/<int:order_id>")
+def order_success(order_id):
+    """Display order confirmation page"""
+    order = database.get_order_by_id(order_id)
+
+    if not order:
+        return "Order not found", 404
+
+    return render_template("OrderSuccess.html", order=order)
+
+
+@app.route("/my-orders")
+def my_orders():
+    """Display user's order history (if email is tracked)"""
+    # For now, this could be session-based or require login
+    # You can implement user authentication later
+    return render_template("my_orders.html")
 
 @app.route("/order-success-page")
 def order_success_page():

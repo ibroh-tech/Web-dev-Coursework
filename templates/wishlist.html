@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wishlist</title>
+  <title>Wishlist | BookStore</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { background:#f7f7f7; color:#333; }
 
     /* Header */
@@ -16,29 +16,67 @@
       justify-content:space-between;
       align-items:center;
       border-bottom:1px solid #eee;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
     }
-    .logo { width:50px; height:50px; background:#ff6a3d; border-radius:8px; }
-    header a { text-decoration:none; color:#333; margin-left:20px; font-weight:600; }
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #667eea;
+    }
+    header nav { display: flex; gap: 20px; align-items: center; }
+    header a {
+      text-decoration:none;
+      color:#333;
+      font-weight:600;
+      transition: color 0.3s;
+    }
+    header a:hover { color: #667eea; }
+
+    .badge {
+      background: #dc3545;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-left: 5px;
+    }
 
     /* Breadcrumb */
     .breadcrumb {
-      background:#fdeeee;
+      background:#e9ecef;
       padding:15px 40px;
       font-size:14px;
+      color: #666;
+    }
+
+    .breadcrumb a {
+      color: #666;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      color: #333;
     }
 
     /* Layout */
     .container {
-      padding:40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding:40px 20px;
     }
 
     .wishlist {
       background:#fff;
-      border:1px solid #eee;
-      padding:20px;
+      border-radius: 10px;
+      padding:30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     }
 
-    .wishlist h2 { margin-bottom:20px; }
+    .wishlist h2 {
+      margin-bottom:30px;
+      color: #333;
+      font-size: 28px;
+    }
 
     table {
       width:100%;
@@ -46,13 +84,23 @@
     }
 
     th, td {
-      padding:15px;
+      padding:20px 15px;
       text-align:left;
       border-bottom:1px solid #eee;
       font-size:14px;
     }
 
-    th { color:#777; }
+    thead {
+      background: #f8f9fa;
+    }
+
+    th {
+      color:#555;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 12px;
+    }
 
     .product {
       display:flex;
@@ -61,116 +109,377 @@
     }
 
     .product img {
-      width:70px;
-      height:100px;
+      width:80px;
+      height:110px;
       object-fit:cover;
-      border:1px solid #ddd;
+      border-radius: 5px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
 
-    .product h4 { font-size:14px; margin-bottom:4px; }
-    .product p { font-size:12px; color:#777; }
+    .product h4 {
+      font-size:16px;
+      margin-bottom:5px;
+      color: #333;
+    }
 
-    .price { font-weight:bold; color:#ff3b30; }
+    .product p {
+      font-size:13px;
+      color:#999;
+    }
+
+    .price {
+      font-weight:bold;
+      color:#667eea;
+      font-size: 18px;
+    }
+
+    .stock-status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    .in-stock {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .out-of-stock {
+      background: #f8d7da;
+      color: #721c24;
+    }
 
     .add {
-      background:#ff6a3d;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       color:#fff;
       border:none;
-      padding:8px 12px;
+      padding:10px 20px;
       cursor:pointer;
-      font-size:13px;
+      font-size:14px;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .add:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .add:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .remove {
-      color:#ff3b30;
+      color:#dc3545;
       cursor:pointer;
-      font-size:16px;
+      font-size:20px;
+      transition: all 0.3s;
+    }
+
+    .remove:hover {
+      color: #c82333;
+      transform: scale(1.2);
     }
 
     .empty {
       text-align:center;
-      padding:40px;
-      color:#777;
+      padding:80px 40px;
+      color:#999;
+    }
+
+    .empty-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    .empty h3 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .empty p {
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    .empty a {
+      display: inline-block;
+      padding: 12px 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .empty a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .clear-wishlist {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .clear-wishlist:hover {
+      background: #c82333;
     }
 
     @media(max-width:800px){
-      table, thead, tbody, th, td, tr { display:block; }
-      th { display:none; }
-      tr { margin-bottom:20px; }
-      td { border:none; }
+      header {
+        padding: 15px 20px;
+      }
+
+      .breadcrumb {
+        padding: 15px 20px;
+      }
+
+      .container {
+        padding: 20px 15px;
+      }
+
+      table, thead, tbody, th, td, tr {
+        display:block;
+      }
+
+      thead {
+        display:none;
+      }
+
+      tr {
+        margin-bottom:20px;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        padding: 15px;
+      }
+
+      td {
+        border:none;
+        padding: 10px 0;
+      }
+
+      td:before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+        color: #666;
+      }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="logo"></div>
+    <div class="logo">📚 BookStore</div>
     <nav>
-      <a href="#">Home</a>
-      <a href="#">Products</a>
-      <a href="#">Cart</a>
-      <a href="#">Wishlist</a>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('books') }}">Shop</a>
+      <a href="{{ url_for('view_cart') }}">Cart <span class="badge" id="cartCount">0</span></a>
+      <a href="{{ url_for('view_wishlist') }}" style="color: #dc3545;">Wishlist</a>
     </nav>
   </header>
 
-  <div class="breadcrumb">HOME / WISHLIST</div>
+  <div class="breadcrumb">
+    <a href="{{ url_for('home') }}">HOME</a> / <span style="color: #333;">WISHLIST</span>
+  </div>
 
   <div class="container">
     <div class="wishlist">
-      <h2>Your Wishlist</h2>
+      <h2>Your Wishlist ({{ wishlist_items|length }} items)</h2>
 
+      {% if wishlist_items and wishlist_items|length > 0 %}
       <table>
         <thead>
           <tr>
             <th>Product</th>
             <th>Price</th>
+            <th>Stock Status</th>
             <th>Add to Cart</th>
             <th></th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>
+          {% for book in wishlist_items %}
+          <tr id="wishlist-item-{{ book.id }}">
+            <td data-label="Product">
               <div class="product">
-                <img src="" />
+                {% if book.cover %}
+                  <img src="{{ url_for('static', filename='covers/' ~ book.cover) }}" alt="{{ book.title }}" />
+                {% else %}
+                  <img src="https://via.placeholder.com/80x110?text={{ book.title|urlencode }}" alt="{{ book.title }}" />
+                {% endif %}
                 <div>
-                  <h4>Simple Way Of Piece Life</h4>
-                  <p>Amor Ramsay</p>
+                  <h4>
+                    <a href="{{ url_for('book_details', book_id=book.id) }}" style="text-decoration: none; color: inherit;">
+                      {{ book.title }}
+                    </a>
+                  </h4>
+                  <p>{{ book.author }}</p>
+                  {% if book.stock > 0 %}
+                    <span class="stock-status in-stock">In Stock</span>
+                  {% else %}
+                    <span class="stock-status out-of-stock">Out of Stock</span>
+                  {% endif %}
                 </div>
               </div>
             </td>
-            <td class="price">$40.00</td>
-            <td><button class="add">Add to Cart</button></td>
-            <td class="remove">✕</td>
-          </tr>
-
-          <tr>
-            <td>
-              <div class="product">
-                <img src="" />
-                <div>
-                  <h4>The Lady Beauty Scarlett</h4>
-                  <p>Arthur Doyle</p>
-                </div>
-              </div>
+            <td data-label="Price" class="price">${{ book.price }}</td>
+            <td data-label="Stock">
+              {% if book.stock > 10 %}
+                <span style="color: #28a745; font-weight: 600;">{{ book.stock }} available</span>
+              {% elif book.stock > 0 %}
+                <span style="color: #ffc107; font-weight: 600;">{{ book.stock }} left</span>
+              {% else %}
+                <span style="color: #dc3545; font-weight: 600;">Out of Stock</span>
+              {% endif %}
             </td>
-            <td class="price">$45.00</td>
-            <td><button class="add">Add to Cart</button></td>
-            <td class="remove">✕</td>
+            <td data-label="Add to Cart">
+              {% if book.stock > 0 %}
+                <button class="add" onclick="addToCart({{ book.id }})">Add to Cart</button>
+              {% else %}
+                <button class="add" disabled>Out of Stock</button>
+              {% endif %}
+            </td>
+            <td data-label="Remove">
+              <span class="remove" onclick="removeFromWishlist({{ book.id }})" title="Remove from wishlist">✕</span>
+            </td>
           </tr>
+          {% endfor %}
         </tbody>
       </table>
 
-      <!-- Empty state example -->
-      <!--
+      <button class="clear-wishlist" onclick="clearWishlist()">Clear Wishlist</button>
+
+      {% else %}
+      <!-- Empty state -->
       <div class="empty">
-        Your wishlist is empty.<br />
-        Start adding books you love ❤️
+        <div class="empty-icon">❤️</div>
+        <h3>Your wishlist is empty</h3>
+        <p>Start adding books you love!</p>
+        <a href="{{ url_for('books') }}">Browse Books</a>
       </div>
-      -->
+      {% endif %}
 
     </div>
   </div>
+
+  <script>
+    // Add to cart from wishlist
+    function addToCart(bookId) {
+      fetch('/add-to-cart', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          book_id: bookId,
+          quantity: 1
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'success') {
+          alert('Book added to cart!');
+          updateCartCount();
+          // Optionally remove from wishlist after adding to cart
+          // removeFromWishlist(bookId);
+        } else {
+          alert('Error: ' + data.message);
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('Failed to add to cart');
+      });
+    }
+
+    // Remove from wishlist
+    function removeFromWishlist(bookId) {
+      if (!confirm('Remove this book from your wishlist?')) {
+        return;
+      }
+
+      fetch('/toggle-wishlist', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ book_id: bookId })
+      })
+      .then(response => response.json())
+      .then(data => {
+        // Remove the row from table
+        const row = document.getElementById(`wishlist-item-${bookId}`);
+        if (row) {
+          row.remove();
+        }
+
+        // Reload page to update count
+        location.reload();
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('Failed to remove from wishlist');
+      });
+    }
+
+    // Clear entire wishlist
+    function clearWishlist() {
+      if (!confirm('Are you sure you want to clear your entire wishlist?')) {
+        return;
+      }
+
+      fetch('/clear-wishlist', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'success') {
+          location.reload();
+        } else {
+          alert('Failed to clear wishlist');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('Failed to clear wishlist');
+      });
+    }
+
+    // Update cart count
+    function updateCartCount() {
+      fetch('/cart-count')
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById('cartCount').textContent = data.count;
+        });
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCartCount();
+    });
+  </script>
 
 </body>
 </html>
