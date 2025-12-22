@@ -1,5 +1,6 @@
 before running the project make sure to install all the requirements
 * first create a virtual environment with command python -m venv venv
+* activate the virtual environment with command venv\Scripts\activate
 * then install all the requirements with command pip install -r requirements.txt
 * then create a .env file in root directory and add your database credentials right layout is like this:
 
